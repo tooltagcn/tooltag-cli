@@ -3,7 +3,7 @@
 常用命令行工具集：在终端里做 JSON 格式化、文件对比、编码 / 摘要 / 时间戳转换；
 需要图形界面看结果时，用 `tooltag show` 把**本机**数据交给 ToolTag 网页工具打开。
 
-**数据不出本机**：`show` 不经任何服务端，`tooltag.cn` 只负责渲染页面。
+**数据不出本机**：`show` 不经过任何服务端，`tooltag.cn` 只负责渲染页面。
 
 ## 安装
 
@@ -32,85 +32,224 @@ irm https://raw.githubusercontent.com/tooltagcn/tooltag-cli/main/install.ps1 | i
 
 ## 使用
 
-先看总览：
+### 先看帮助
 
 ```bash
-tooltag help
+$ tooltag help
+tooltag — 常用命令行工具：本地处理 JSON / 文本，或把数据交给 ToolTag 可视化打开
+
+用法:
+  tooltag <command> [options]
+
+先看:
+  tooltag help               命令总览
+  tooltag help <command>     单个命令的用法
+
+本地工具（支持管道）:
+  json fmt|min|validate      格式化 / 压缩 / 校验 JSON
+  diff <文件A> <文件B>       逐行差异
+  b64 enc|dec                Base64 编解码
+  url enc|dec                URL 百分号编解码
+  hash <md5|sha1|sha256|sha512>
+  ts [时间戳]                Unix 时间戳 ↔ ISO-8601
+
+可视化（数据留在本机，不上传远端）:
+  show <工具|URL> [输入]     用本地数据打开 ToolTag 工具页面
+  tools [关键词]             列出 / 搜索工具
 ```
 
-再看某个命令的细节：
+单个命令的帮助：
 
 ```bash
-tooltag help show
-tooltag json --help          # 任意子命令都支持 --help
+$ tooltag help show
+$ tooltag json --help
+$ tooltag show --help
 ```
 
-### 几个例子
+### 输入怎么给
 
-```bash
-# JSON 格式化：文件、stdin、缩进
-tooltag json fmt test/data/test_json.json --indent 4
-cat test/data/test_json.json | tooltag json fmt
-tooltag json min test/data/test_json.json
+本地命令统一支持三种输入，优先级从高到低：
 
-# 校验（非法 JSON 以退出码 1 结束，可以写进脚本）
-tooltag json validate test/data/test_json.json
-
-# 两个文件逐行对比
-tooltag diff a.json b.json
-
-# 编码、摘要、时间戳
-echo -n 'hello' | tooltag b64 enc
-echo 'aGVsbG8=' | tooltag b64 dec
-tooltag hash sha256 test/data/test_json.json
-tooltag ts 1765500000
-
-# 打开可视化：把本机数据交给网页工具
-tooltag show json test/data/test_json.json
-cat test/data/test_json.json | tooltag show json
-tooltag show diff            # 不带数据，只打开空白工具页
-
-# 找工具
-tooltag tools 正则
-tooltag tools --json
-```
-
-管道贯穿所有本地命令，数据只写 stdout，提示与错误只写 stderr。
-
-## 目前支持的功能
-
-### 本地工具
-
-| 命令 | 说明 |
+| 写法 | 含义 |
 |---|---|
-| `tooltag json fmt [文件\|-] [--indent 2\|4\|8]` | 格式化 JSON（默认缩进 2） |
-| `tooltag json min [文件\|-]` | 压缩为单行 |
-| `tooltag json validate [文件\|-]` | 校验并输出类型 |
-| `tooltag diff <文件A> <文件B>` | 逐行差异，`- ` / `+ ` / 空格前缀 |
-| `tooltag b64 enc\|dec [文件\|-]` | Base64 编解码 |
-| `tooltag url enc\|dec [文件\|-]` | URL 百分号编解码 |
-| `tooltag hash md5\|sha1\|sha256\|sha512 [文件\|-]` | 摘要，输出 hex |
-| `tooltag ts [时间戳\|ISO8601]` | 时间互转；不带参数输出当前时间 |
+| `tooltag json fmt test/data/test_json.json` | 路径存在则读文件 |
+| `tooltag json fmt '{"a":1}'` | 路径不存在则当作字面量内容 |
+| `cat a.json \| tooltag json fmt` | 管道 |
+| `... \| tooltag json fmt -` | `-` 显式指定 stdin |
 
-### 可视化（打开 ToolTag 网页工具）
+下面的 demo 都给出「管道」和「参数」两种写法。示例数据都在 `test/data/` 下。
 
-| 命令 | 说明 |
-|---|---|
-| `tooltag show <工具\|URL> [输入]` | 用本机数据打开工具页面 |
-| `tooltag tools [关键词] [--json]` | 列出 / 搜索全部 70 个工具 |
+---
 
-工具地址三种写法等价：`json`、`/tools/json`、`https://tooltag.cn/tools/json`。
+### `json` — 格式化 / 压缩 / 校验
 
-`show` 的输入来源优先级：
+格式化输出带缩进，`--indent` 支持 2 / 4 / 8，默认 2。
 
-1. `--file <路径>` — 强制读文件
-2. `-` — 读 stdin
-3. 位置参数是已存在的文件 — 读该文件
-4. 位置参数不是文件 — 当作字面量内容
-5. 无位置参数且 stdin 是管道 — 读 stdin
-6. 无位置参数且 stdin 是终端 — 打开空白工具页
+```bash
+# 管道
+$ cat test/data/test_json.json | tooltag json fmt --indent 2
+{
+  "name": "tooltag-cli-test",
+  "version": "0.1.0",
+  ...
 
-其它选项：
+# 参数（文件路径）
+$ tooltag json fmt test/data/test_json.json --indent 4
+{
+    "name": "tooltag-cli-test",
+    ...
+```
+
+压缩为单行：
+
+```bash
+$ cat test/data/test_json.json | tooltag json min
+{"name":"tooltag-cli-test","version":"0.1.0",...}
+
+$ tooltag json min test/data/test_json.json
+{"name":"tooltag-cli-test","version":"0.1.0",...}
+```
+
+校验并输出类型；非法 JSON 以退出码 1 结束，可直接写进脚本：
+
+```bash
+$ tooltag json validate test/data/test_json.json
+valid: object(15 keys)
+
+$ echo '{"a":1}' | tooltag json validate
+valid: object(1 keys)
+```
+
+---
+
+### `diff` — 两个文件逐行对比
+
+输出前缀与常见 diff 一致：`  ` 相同行、`- ` 只在 A 中、`+ ` 只在 B 中。
+
+因为需要两个输入，只接受两个文件路径（管道只能提供一个来源）。
+
+```bash
+$ tooltag diff test/data/diff_before.json test/data/diff_after.json
+  {
+    "name": "order-service",
+-   "version": "1.2.0",
+-   "replicas": 2,
+-   "env": ["prod"],
++   "version": "1.3.0",
++   "replicas": 3,
++   "env": ["prod", "canary"],
+    "limits": {
+-     "cpu": "500m",
++     "cpu": "750m",
+      "memory": "512Mi"
+    }
+  }
+```
+
+---
+
+### `b64` — Base64 编解码
+
+```bash
+# 管道
+$ printf 'hello' | tooltag b64 enc
+aGVsbG8=
+
+$ printf 'aGVsbG8=' | tooltag b64 dec
+hello
+
+# 参数
+$ tooltag b64 enc "hello"
+aGVsbG8=
+
+$ tooltag b64 dec "aGVsbG8="
+hello
+```
+
+---
+
+### `url` — URL 百分号编解码
+
+```bash
+# 管道
+$ printf 'a=1&b=中文' | tooltag url enc
+a%3D1%26b%3D%E4%B8%AD%E6%96%87
+
+$ printf 'a%3D1%26b%3D%E4%B8%AD%E6%96%87' | tooltag url dec
+a=1&b=中文
+
+# 参数
+$ tooltag url enc "a=1&b=中文"
+a%3D1%26b%3D%E4%B8%AD%E6%96%87
+
+$ tooltag url dec "a%3D1%26b%3D%E4%B8%AD%E6%96%87"
+a=1&b=中文
+```
+
+---
+
+### `hash` — 摘要（hex）
+
+支持 `md5` / `sha1` / `sha256` / `sha512`。
+
+```bash
+# 管道
+$ printf 'hello' | tooltag hash md5
+5d41402abc4b2a76b9719d911017c592
+
+$ cat test/data/test_json.json | tooltag hash sha256
+1fc388e779c8eb5396e19ec2...
+
+# 参数
+$ tooltag hash md5 "hello"
+5d41402abc4b2a76b9719d911017c592
+
+$ tooltag hash sha256 test/data/test_json.json
+1fc388e779c8eb5396e19ec2...
+```
+
+---
+
+### `ts` — 时间戳互转
+
+不带参数输出当前时间；数字输入自动识别秒 / 毫秒；ISO 字符串转时间戳。
+
+```bash
+$ tooltag ts
+unix: 1797080589
+ms:   1797080589740
+iso:  2026-12-12T13:03:09.740Z
+
+$ tooltag ts 1765500000
+iso:  2025-12-12T00:40:00.000Z
+unix: 1765500000
+
+$ tooltag ts 2025-12-12T00:40:00.000Z
+unix: 1765500000
+ms:   1765500000000
+```
+
+---
+
+### `show` — 用本机数据打开网页工具
+
+数据通过链接片段传给页面，不发送到服务器。工具地址三种写法等价：`json`、`/tools/json`、`https://tooltag.cn/tools/json`。
+
+```bash
+# 参数（文件路径）
+$ tooltag show json test/data/test_json.json
+
+# 管道
+$ cat test/data/test_json.json | tooltag show json
+
+# 参数（字面量）
+$ tooltag show json '{"a":1}'
+
+# 不带数据：只打开空白工具页
+$ tooltag show diff
+```
+
+常用选项：
 
 | 选项 | 作用 |
 |---|---|
@@ -120,9 +259,54 @@ tooltag tools --json
 | `--browser <名>` | 指定浏览器，等价于 `BROWSER` 环境变量 |
 | 其它 `--flag` | 作为工具选项一并传递，会在 stderr 提示 |
 
+---
+
+### `tools` — 搜索工具
+
+按 slug、中英文标题、关键词做子串匹配。
+
+```bash
+# 参数：关键词
+$ tooltag tools 正则
+regex  正则表达式测试  utility
+
+# 无参数：列出全部
+$ tooltag tools
+
+# JSON 输出
+$ tooltag tools json --json
+[
+  {
+    "slug": "json",
+    "category": "data-processing",
+    ...
+  }
+]
+```
+
+---
+
+## 目前支持的功能
+
+| 命令 | 说明 |
+|---|---|
+| `tooltag json fmt [输入] [--indent 2\|4\|8]` | 格式化 JSON |
+| `tooltag json min [输入]` | 压缩为单行 |
+| `tooltag json validate [输入]` | 校验并输出类型 |
+| `tooltag diff <文件A> <文件B>` | 逐行差异 |
+| `tooltag b64 enc\|dec [输入]` | Base64 编解码 |
+| `tooltag url enc\|dec [输入]` | URL 百分号编解码 |
+| `tooltag hash md5\|sha1\|sha256\|sha512 [输入]` | 摘要 |
+| `tooltag ts [时间戳\|ISO8601]` | 时间互转 |
+| `tooltag show <工具\|URL> [输入]` | 打开 ToolTag 网页工具 |
+| `tooltag tools [关键词] [--json]` | 列出 / 搜索 70 个工具 |
+| `tooltag help [command]` | 帮助 |
+
+`[输入]` 可以是文件路径、字面量内容、`-`（stdin），或省略并使用管道。
+
 ## 数据如何到页面（不出本机）
 
-网页工具通过链接片段（`#` 之后的部分）接收内容，**片段不会发送到服务器**，不会进 nginx 日志，也没有任何上传接口。
+网页工具通过链接片段（`#` 之后的部分）接收内容，**片段不会发送到服务器**，不进 nginx 日志，也没有上传接口。
 
 | 压缩后长度 | 方式 | 说明 |
 |---|---|---|
@@ -130,15 +314,21 @@ tooltag tools --json
 | 1801–8000 | `#data=<载荷>` | 可用，会在 stderr 提示 |
 | > 8000 | `#file=<路径>` | 载荷写入本机临时文件，页面提示你选择该文件 |
 
-暂存文件放在系统临时目录的 `tooltag/` 下，**2 小时后**在下次运行 CLI 时清理。
-载荷是 `lz-string` 压缩的内容本身，与网页端自己的分享链接格式一致；只有传入工具选项时才会多包一层 `{"__tt":1,...}` 信封（旧前端不受影响）。
+暂存文件位于系统临时目录的 `tooltag/` 下，2 小时后在下次运行 CLI 时清理。
+载荷是 `lz-string` 压缩的内容本身，与网页端分享链接格式一致；只有传入工具选项时才多包一层 `{"__tt":1,...}` 信封。
 
 ## 测试数据
 
-`test/data/test_json.json` 覆盖了常见 JSON 形态（嵌套、数组、Unicode、转义、null、超大整数），可直接用于验证上述命令：
+`test/data/` 下的数据用于文档示例与手动验证：
+
+| 文件 | 用途 |
+|---|---|
+| `test_json.json` | 通用 JSON 样本：嵌套、数组、Unicode、转义、null、超大整数 |
+| `diff_before.json` / `diff_after.json` | 一组相近的部署配置，用于演示 `diff` 的可读输出 |
 
 ```bash
 tooltag json validate test/data/test_json.json
+tooltag diff test/data/diff_before.json test/data/diff_after.json
 tooltag show json test/data/test_json.json
 ```
 

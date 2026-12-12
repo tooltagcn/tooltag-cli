@@ -1,0 +1,10 @@
+{
+  "name": "order-service",
+  "version": "1.2.0",
+  "replicas": 2,
+  "env": ["prod"],
+  "limits": {
+    "cpu": "500m",
+    "memory": "512Mi"
+  }
+}

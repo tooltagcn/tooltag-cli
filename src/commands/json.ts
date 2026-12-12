@@ -1,11 +1,11 @@
 import { parseArgs } from '../lib/args';
 import { CliError, EXIT } from '../lib/errors';
 import { JSON_HELP } from '../lib/help';
-import { readFileOrFail, readStdin, stdinIsPiped } from '../lib/io';
+import { readSource, readStdin, stdinIsPiped } from '../lib/io';
 
 async function readInput(positional: string | undefined): Promise<string> {
   if (positional === '-') return readStdin();
-  if (positional !== undefined) return readFileOrFail(positional);
+  if (positional !== undefined) return readSource(positional);
   if (stdinIsPiped()) return readStdin();
   throw new CliError('没有输入。传入文件、- 或使用管道。', EXIT.USAGE);
 }

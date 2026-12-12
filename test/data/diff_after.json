@@ -1,0 +1,10 @@
+{
+  "name": "order-service",
+  "version": "1.3.0",
+  "replicas": 3,
+  "env": ["prod", "canary"],
+  "limits": {
+    "cpu": "750m",
+    "memory": "512Mi"
+  }
+}

@@ -1,11 +1,11 @@
 import crypto from 'node:crypto';
 import { parseArgs } from '../lib/args';
 import { CliError, EXIT } from '../lib/errors';
-import { readFileOrFail, readStdin, stdinIsPiped } from '../lib/io';
+import { readFileOrFail, readSource, readStdin, stdinIsPiped } from '../lib/io';
 
 async function readInput(positional: string | undefined): Promise<string> {
   if (positional === '-') return readStdin();
-  if (positional !== undefined) return readFileOrFail(positional);
+  if (positional !== undefined) return readSource(positional);
   if (stdinIsPiped()) return readStdin();
   throw new CliError('没有输入。传入文件、- 或使用管道。', EXIT.USAGE);
 }
@@ -25,7 +25,7 @@ export async function codecCommand(kind: 'b64' | 'url', argv: string[]): Promise
   const { positionals, flags } = parseArgs(argv);
   const [mode, ...rest] = positionals;
   if (flags.help || (mode !== 'enc' && mode !== 'dec')) {
-    process.stderr.write(`用法: tooltag ${kind} <enc|dec> [文件|-]\n`);
+    process.stderr.write(`用法: tooltag ${kind} <enc|dec> [输入]\n`);
     return flags.help ? EXIT.OK : EXIT.USAGE;
   }
   const input = await readInput(rest[0]);
@@ -42,7 +42,7 @@ export async function hashCommand(argv: string[]): Promise<number> {
   const alg = positionals[0];
   const supported = ['md5', 'sha1', 'sha256', 'sha512'] as const;
   if (flags.help || !alg || !(supported as readonly string[]).includes(alg)) {
-    process.stderr.write(`用法: tooltag hash <${supported.join('|')}> [文件|-]\n`);
+    process.stderr.write(`用法: tooltag hash <${supported.join('|')}> [输入]\n`);
     return flags.help ? EXIT.OK : EXIT.USAGE;
   }
   const input = await readInput(positionals[1]);

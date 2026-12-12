@@ -67,9 +67,11 @@ export const TOOLS_HELP = `用法: tooltag tools [关键词] [--json]
 不带关键词时列出全部工具；带关键词时按 slug、中英文标题、关键词做子串匹配。
 `;
 
-export const JSON_HELP = `用法: tooltag json <fmt|min|validate> [文件|-] [--indent 2|4|8]
+export const JSON_HELP = `用法: tooltag json <fmt|min|validate> [输入] [--indent 2|4|8]
 
   fmt       格式化输出
   min       压缩为单行
   validate  校验并输出类型；非法 JSON 以退出码 1 结束
+
+[输入] 可以是文件路径、字面量内容、-（stdin），或省略并使用管道。
 `;
