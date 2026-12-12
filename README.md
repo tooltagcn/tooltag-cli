@@ -236,18 +236,26 @@ ms:   1765500000000
 数据通过链接片段传给页面，不发送到服务器。工具地址三种写法等价：`json`、`/tools/json`、`https://tooltag.cn/tools/json`。
 
 ```bash
-# 参数（文件路径）
+# JSON：填充并打开
 $ tooltag show json test/data/test_json.json
+
+# 文本对比：打开空白页，粘贴两段文本
+$ tooltag show diff
+
+# 折线图：打开空白页，在页面内粘贴 / 导入 CSV
+$ tooltag show line-chart
 
 # 管道
 $ cat test/data/test_json.json | tooltag show json
 
-# 参数（字面量）
+# 字面量
 $ tooltag show json '{"a":1}'
 
-# 不带数据：只打开空白工具页
+# 不带数据
 $ tooltag show diff
 ```
+
+`show` 只传文本内容。`.xlsx` 是二进制，CLI 不支持直传——在网页工具里点「导入」选择文件，或先另存为 CSV。图表类工具的入参是结构化表格状态，目前需要打开后在页面内导入。
 
 常用选项：
 
