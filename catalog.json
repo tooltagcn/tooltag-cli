@@ -1,0 +1,1867 @@
+{
+  "generatedAt": "2026-12-12T07:47:40.898Z",
+  "source": "tooltag-fe/config/tools.config.js",
+  "basePath": "/tools",
+  "tools": [
+    {
+      "slug": "json",
+      "category": "data-processing",
+      "title": {
+        "zh-CN": "JSON工具",
+        "en-US": "JSON Tool"
+      },
+      "description": {
+        "zh-CN": "JSON 格式化、验证和转换工具",
+        "en-US": "JSON formatting, validation and conversion tool"
+      },
+      "keywords": [
+        "json",
+        "格式化",
+        "验证",
+        "转换",
+        "在线工具",
+        "tooltag",
+        "formatting",
+        "validation",
+        "conversion",
+        "online tool"
+      ],
+      "path": "/tools/json"
+    },
+    {
+      "slug": "json-to-code",
+      "category": "data-processing",
+      "title": {
+        "zh-CN": "JSON 转代码",
+        "en-US": "JSON to Code"
+      },
+      "description": {
+        "zh-CN": "将 JSON 数据转换为 Java / TypeScript / Go / Python / MySQL 代码",
+        "en-US": "Convert JSON data to Java / TypeScript / Go / Python / MySQL code"
+      },
+      "keywords": [
+        "json转代码",
+        "json转java",
+        "json转ts",
+        "json转go",
+        "json转python",
+        "json转mysql",
+        "在线工具",
+        "tooltag",
+        "json to code",
+        "json to java",
+        "json to ts",
+        "json to go",
+        "json to python",
+        "json to mysql",
+        "online tool"
+      ],
+      "path": "/tools/json-to-code"
+    },
+    {
+      "slug": "code-to-json",
+      "category": "data-processing",
+      "title": {
+        "zh-CN": "代码转 JSON",
+        "en-US": "Code to JSON"
+      },
+      "description": {
+        "zh-CN": "将 Java 类字段定义、JavaScript / TypeScript 对象字面量转换为 JSON",
+        "en-US": "Convert Java field declarations and JavaScript / TypeScript object literals into JSON"
+      },
+      "keywords": [
+        "代码转json",
+        "java转json",
+        "ts转json",
+        "js转json",
+        "在线工具",
+        "tooltag",
+        "code to json",
+        "java to json",
+        "ts to json",
+        "js to json",
+        "online tool"
+      ],
+      "path": "/tools/code-to-json"
+    },
+    {
+      "slug": "json-diff",
+      "category": "data-processing",
+      "title": {
+        "zh-CN": "JSON 对比",
+        "en-US": "JSON Diff"
+      },
+      "description": {
+        "zh-CN": "结构化对比两个 JSON，输出增删改差异",
+        "en-US": "Structurally compare two JSON documents and show add/remove/change diffs"
+      },
+      "keywords": [
+        "json对比",
+        "json diff",
+        "json差异",
+        "在线工具",
+        "tooltag",
+        "json compare",
+        "json difference",
+        "online tool"
+      ],
+      "path": "/tools/json-diff"
+    },
+    {
+      "slug": "json-schema",
+      "category": "data-processing",
+      "title": {
+        "zh-CN": "JSON Schema",
+        "en-US": "JSON Schema"
+      },
+      "description": {
+        "zh-CN": "根据 JSON 生成 JSON Schema，或校验数据是否符合 Schema",
+        "en-US": "Generate a JSON Schema from JSON, or validate data against a schema"
+      },
+      "keywords": [
+        "json schema",
+        "json校验",
+        "schema生成",
+        "在线工具",
+        "tooltag",
+        "json validation",
+        "schema generation",
+        "online tool"
+      ],
+      "path": "/tools/json-schema"
+    },
+    {
+      "slug": "json-yaml",
+      "category": "data-processing",
+      "title": {
+        "zh-CN": "JSON ↔ YAML",
+        "en-US": "JSON ↔ YAML"
+      },
+      "description": {
+        "zh-CN": "JSON 与 YAML 互相转换",
+        "en-US": "Convert between JSON and YAML"
+      },
+      "keywords": [
+        "json转yaml",
+        "yaml转json",
+        "在线工具",
+        "tooltag",
+        "json to yaml",
+        "yaml to json",
+        "online tool"
+      ],
+      "path": "/tools/json-yaml"
+    },
+    {
+      "slug": "json-xml",
+      "category": "data-processing",
+      "title": {
+        "zh-CN": "JSON ↔ XML",
+        "en-US": "JSON ↔ XML"
+      },
+      "description": {
+        "zh-CN": "JSON 与 XML 互相转换",
+        "en-US": "Convert between JSON and XML"
+      },
+      "keywords": [
+        "json转xml",
+        "xml转json",
+        "在线工具",
+        "tooltag",
+        "json to xml",
+        "xml to json",
+        "online tool"
+      ],
+      "path": "/tools/json-xml"
+    },
+    {
+      "slug": "json-ndjson",
+      "category": "data-processing",
+      "title": {
+        "zh-CN": "NDJSON 转换",
+        "en-US": "NDJSON Conversion"
+      },
+      "description": {
+        "zh-CN": "JSON 数组与 NDJSON 互相转换",
+        "en-US": "Convert between a JSON array and NDJSON"
+      },
+      "keywords": [
+        "ndjson",
+        "jsonl",
+        "json转ndjson",
+        "在线工具",
+        "tooltag",
+        "json to ndjson",
+        "online tool"
+      ],
+      "path": "/tools/json-ndjson"
+    },
+    {
+      "slug": "mermaid",
+      "category": "playground",
+      "title": {
+        "zh-CN": "Mermaid图表",
+        "en-US": "Mermaid Chart"
+      },
+      "description": {
+        "zh-CN": "在线 Mermaid 图表生成器",
+        "en-US": "Online Mermaid chart generator"
+      },
+      "keywords": [
+        "mermaid",
+        "图表",
+        "流程图",
+        "在线绘图",
+        "可视化",
+        "tooltag",
+        "chart",
+        "flowchart",
+        "online drawing",
+        "visualization"
+      ],
+      "path": "/tools/mermaid"
+    },
+    {
+      "slug": "markdown",
+      "category": "playground",
+      "title": {
+        "zh-CN": "Markdown 编辑器",
+        "en-US": "Markdown Editor"
+      },
+      "description": {
+        "zh-CN": "在线 Markdown 编辑器，支持数学公式（KaTeX）与 Mermaid 图表，编辑与预览实时同步。",
+        "en-US": "Online Markdown editor with math formulas (KaTeX) and Mermaid diagrams, with live edit and preview."
+      },
+      "keywords": [
+        "markdown",
+        "markdown编辑器",
+        "实时预览",
+        "数学公式",
+        "KaTeX",
+        "公式",
+        "Mermaid",
+        "流程图",
+        "markdown在线",
+        "tooltag",
+        "markdown editor",
+        "live preview",
+        "math formula",
+        "formula",
+        "flowchart",
+        "online markdown"
+      ],
+      "path": "/tools/markdown"
+    },
+    {
+      "slug": "mind-map",
+      "category": "playground",
+      "title": {
+        "zh-CN": "脑图编辑器",
+        "en-US": "Mind Map Editor"
+      },
+      "description": {
+        "zh-CN": "在线脑图（思维导图）工具，支持可视化编辑、节点增删改、折叠展开，以及 JSON / Markdown / PNG / SVG 的导入导出。",
+        "en-US": "Online mind map tool with visual editing, node management, collapse/expand, and JSON / Markdown / PNG / SVG import & export."
+      },
+      "keywords": [
+        "脑图",
+        "思维导图",
+        "mindmap",
+        "mind map",
+        "在线思维导图",
+        "导入导出",
+        "tooltag",
+        "brainstorm",
+        "diagram",
+        "online mind map",
+        "import",
+        "export"
+      ],
+      "path": "/tools/mind-map"
+    },
+    {
+      "slug": "image-preview",
+      "category": "image-processing",
+      "title": {
+        "zh-CN": "图片预览",
+        "en-US": "Image Preview"
+      },
+      "description": {
+        "zh-CN": "图片预览和基本编辑工具",
+        "en-US": "Image preview and basic editing tool"
+      },
+      "keywords": [
+        "图片预览",
+        "图像处理",
+        "在线查看",
+        "图片编辑",
+        "tooltag",
+        "image preview",
+        "image processing",
+        "online viewer",
+        "image editor"
+      ],
+      "path": "/tools/image-preview"
+    },
+    {
+      "slug": "image-composition",
+      "category": "image-processing",
+      "title": {
+        "zh-CN": "图片组合",
+        "en-US": "Image Composition"
+      },
+      "description": {
+        "zh-CN": "图片组合和图层编辑工具，支持多图上传、图层管理和位置调整",
+        "en-US": "Image composition and layer editing tool, supporting multi-image upload, layer management and position adjustment"
+      },
+      "keywords": [
+        "图片组合",
+        "图像合成",
+        "图层编辑",
+        "多图处理",
+        "tooltag",
+        "image composition",
+        "image compositing",
+        "layer editing",
+        "multi-image processing"
+      ],
+      "path": "/tools/image-composition"
+    },
+    {
+      "slug": "password-generator",
+      "category": "playground",
+      "title": {
+        "zh-CN": "随机密码生成",
+        "en-US": "Password Generator"
+      },
+      "description": {
+        "zh-CN": "安全随机密码生成工具",
+        "en-US": "Secure random password generator tool"
+      },
+      "keywords": [
+        "密码生成",
+        "随机密码",
+        "安全工具",
+        "密码强度",
+        "tooltag",
+        "password generator",
+        "random password",
+        "security tool",
+        "password strength"
+      ],
+      "path": "/tools/password-generator"
+    },
+    {
+      "slug": "keyboard-typing",
+      "category": "playground",
+      "title": {
+        "zh-CN": "",
+        "en-US": ""
+      },
+      "description": {
+        "zh-CN": "键盘打字练习工具",
+        "en-US": "Keyboard typing practice tool"
+      },
+      "keywords": [
+        "打字练习",
+        "键盘训练",
+        "输入速度",
+        "技能练习",
+        "tooltag",
+        "typing practice",
+        "keyboard training",
+        "input speed",
+        "skill practice"
+      ],
+      "path": "/tools/keyboard-typing"
+    },
+    {
+      "slug": "excel2json",
+      "category": "data-processing",
+      "title": {
+        "zh-CN": "Excel转JSON",
+        "en-US": "Excel to JSON"
+      },
+      "description": {
+        "zh-CN": "Excel 文件转 JSON 格式",
+        "en-US": "Excel file to JSON format converter"
+      },
+      "keywords": [
+        "excel转json",
+        "表格转换",
+        "数据处理",
+        "格式转换",
+        "tooltag",
+        "excel to json",
+        "spreadsheet conversion",
+        "data processing",
+        "format conversion"
+      ],
+      "path": "/tools/excel2json"
+    },
+    {
+      "slug": "hex",
+      "category": "conversion",
+      "title": {
+        "zh-CN": "十六进制转换",
+        "en-US": "Hex Converter"
+      },
+      "description": {
+        "zh-CN": "十六进制与其他进制转换工具",
+        "en-US": "Hexadecimal to other base converter"
+      },
+      "keywords": [
+        "十六进制转换",
+        "进制转换",
+        "数字转换",
+        "开发工具",
+        "tooltag",
+        "hexadecimal conversion",
+        "base conversion",
+        "number conversion",
+        "development tool"
+      ],
+      "path": "/tools/hex"
+    },
+    {
+      "slug": "timestamp",
+      "category": "conversion",
+      "title": {
+        "zh-CN": "时间戳转换",
+        "en-US": "Timestamp Converter"
+      },
+      "description": {
+        "zh-CN": "时间戳与日期时间转换工具",
+        "en-US": "Timestamp to date/time converter"
+      },
+      "keywords": [
+        "时间戳转换",
+        "日期时间",
+        "时间格式",
+        "开发工具",
+        "tooltag",
+        "timestamp conversion",
+        "date time",
+        "time format",
+        "development tool"
+      ],
+      "path": "/tools/timestamp"
+    },
+    {
+      "slug": "url2params",
+      "category": "conversion",
+      "title": {
+        "zh-CN": "URL参数解析",
+        "en-US": "URL Params Parser"
+      },
+      "description": {
+        "zh-CN": "URL 参数解析和生成工具",
+        "en-US": "URL parameter parsing and generation tool"
+      },
+      "keywords": [
+        "url参数解析",
+        "url解析",
+        "参数提取",
+        "开发工具",
+        "tooltag",
+        "url parameters",
+        "url parsing",
+        "parameter extraction",
+        "development tool"
+      ],
+      "path": "/tools/url2params"
+    },
+    {
+      "slug": "color",
+      "category": "conversion",
+      "title": {
+        "zh-CN": "颜色转换",
+        "en-US": "Color Converter"
+      },
+      "description": {
+        "zh-CN": "颜色空间转换工具，支持 HEX、RGB、HSL、HSV、CMYK、LAB 等多种表示方式互转",
+        "en-US": "Convert between color spaces: HEX, RGB, HSL, HSV, CMYK, LAB and more"
+      },
+      "keywords": [
+        "颜色",
+        "color",
+        "hex",
+        "rgb",
+        "hsl",
+        "cmyk",
+        "lab",
+        "转换",
+        "开发工具",
+        "tooltag",
+        "conversion",
+        "development tool"
+      ],
+      "path": "/tools/color"
+    },
+    {
+      "slug": "char-format",
+      "category": "conversion",
+      "title": {
+        "zh-CN": "字符格式化",
+        "en-US": "Character Format"
+      },
+      "description": {
+        "zh-CN": "字符格式化和转换工具",
+        "en-US": "Character formatting and conversion tool"
+      },
+      "keywords": [
+        "字符格式化",
+        "文本处理",
+        "字符串转换",
+        "开发工具",
+        "tooltag",
+        "character formatting",
+        "text processing",
+        "string conversion",
+        "development tool"
+      ],
+      "path": "/tools/char-format"
+    },
+    {
+      "slug": "length-converter",
+      "category": "conversion",
+      "title": {
+        "zh-CN": "长度换算器",
+        "en-US": "Length Converter"
+      },
+      "description": {
+        "zh-CN": "在线长度单位换算：公制（公里/米/分米/厘米/毫米/微米/纳米）、市制（里/丈/尺/寸）与英制（英里/码/英尺/英寸/海里）实时互转",
+        "en-US": "Convert between metric, Chinese traditional and imperial length units in real time: km, m, dm, cm, mm, µm, nm, li, zhang, chi, cun, mile, yard, foot, inch, nautical mile"
+      },
+      "keywords": [
+        "长度换算",
+        "长度单位换算",
+        "单位转换",
+        "公里",
+        "米",
+        "厘米",
+        "毫米",
+        "微米",
+        "纳米",
+        "英寸",
+        "英尺",
+        "英里",
+        "海里",
+        "市制",
+        "换算器",
+        "tooltag",
+        "length converter",
+        "unit conversion",
+        "km",
+        "m",
+        "cm",
+        "mm",
+        "inch",
+        "foot",
+        "yard",
+        "mile",
+        "nautical mile",
+        "metric",
+        "imperial"
+      ],
+      "path": "/tools/length-converter"
+    },
+    {
+      "slug": "pressure-converter",
+      "category": "conversion",
+      "title": {
+        "zh-CN": "压力换算器",
+        "en-US": "Pressure Converter"
+      },
+      "description": {
+        "zh-CN": "在线压力单位换算：巴、千帕、百帕、帕斯卡、标准大气压、psi、毫米汞柱、毫米水柱等实时互转",
+        "en-US": "Convert between pressure units in real time: bar, kPa, hPa, Pa, atmosphere, psi, mmHg, mmH₂O and more"
+      },
+      "keywords": [
+        "压力换算",
+        "压力单位换算",
+        "巴",
+        "千帕",
+        "帕斯卡",
+        "标准大气压",
+        "psi",
+        "毫米汞柱",
+        "毫米水柱",
+        "换算器",
+        "tooltag",
+        "pressure converter",
+        "pressure unit conversion",
+        "bar",
+        "kpa",
+        "pa",
+        "atm",
+        "mmhg",
+        "mmh2o"
+      ],
+      "path": "/tools/pressure-converter"
+    },
+    {
+      "slug": "volume-converter",
+      "category": "conversion",
+      "title": {
+        "zh-CN": "体积换算器",
+        "en-US": "Volume Converter"
+      },
+      "description": {
+        "zh-CN": "在线体积/容量单位换算：立方米、升、加仑、夸脱、品脱、液量盎司、立方英尺等 35 种单位实时互转",
+        "en-US": "Convert between 35 volume and capacity units in real time: m³, liter, gallon, quart, pint, fluid ounce, cubic foot and more"
+      },
+      "keywords": [
+        "体积换算",
+        "容量换算",
+        "体积单位换算",
+        "立方米",
+        "升",
+        "加仑",
+        "夸脱",
+        "品脱",
+        "液量盎司",
+        "立方英尺",
+        "换算器",
+        "tooltag",
+        "volume converter",
+        "capacity conversion",
+        "cubic meter",
+        "liter",
+        "gallon",
+        "quart",
+        "pint",
+        "fluid ounce",
+        "cubic foot"
+      ],
+      "path": "/tools/volume-converter"
+    },
+    {
+      "slug": "heat-converter",
+      "category": "conversion",
+      "title": {
+        "zh-CN": "热量换算器",
+        "en-US": "Heat Converter"
+      },
+      "description": {
+        "zh-CN": "在线热量/能量单位换算：卡、千卡、千瓦·时、马力·时、英热单位、英尺·磅等实时互转",
+        "en-US": "Convert between heat and energy units in real time: calorie, kilocalorie, kW·h, horsepower-hour, Btu, foot-pound and more"
+      },
+      "keywords": [
+        "热量换算",
+        "能量换算",
+        "卡",
+        "千卡",
+        "千瓦时",
+        "马力时",
+        "英热单位",
+        "焦耳",
+        "换算器",
+        "tooltag",
+        "heat converter",
+        "energy conversion",
+        "calorie",
+        "kilocalorie",
+        "kwh",
+        "horsepower hour",
+        "btu",
+        "joule"
+      ],
+      "path": "/tools/heat-converter"
+    },
+    {
+      "slug": "area-converter",
+      "category": "conversion",
+      "title": {
+        "zh-CN": "面积换算器",
+        "en-US": "Area Converter"
+      },
+      "description": {
+        "zh-CN": "在线面积单位换算：平方公里、公顷、市亩、平方米、英亩、平方英尺等实时互转",
+        "en-US": "Convert between area units in real time: km², hectare, mu, m², acre, square foot and more"
+      },
+      "keywords": [
+        "面积换算",
+        "面积单位换算",
+        "平方公里",
+        "公顷",
+        "市亩",
+        "平方米",
+        "英亩",
+        "平方英尺",
+        "换算器",
+        "tooltag",
+        "area converter",
+        "area unit conversion",
+        "km2",
+        "hectare",
+        "mu",
+        "square meter",
+        "acre",
+        "square foot"
+      ],
+      "path": "/tools/area-converter"
+    },
+    {
+      "slug": "speed-converter",
+      "category": "conversion",
+      "title": {
+        "zh-CN": "速度换算器",
+        "en-US": "Speed Converter"
+      },
+      "description": {
+        "zh-CN": "在线速度单位换算：米/秒、千米/时、英里/时、英寸/秒、马赫与光速实时互转",
+        "en-US": "Convert between speed units in real time: m/s, km/h, mph, in/s, Mach and the speed of light"
+      },
+      "keywords": [
+        "速度换算",
+        "速度单位换算",
+        "米每秒",
+        "千米每小时",
+        "英里每小时",
+        "马赫",
+        "光速",
+        "换算器",
+        "tooltag",
+        "speed converter",
+        "speed unit conversion",
+        "m/s",
+        "km/h",
+        "mph",
+        "mach",
+        "speed of light"
+      ],
+      "path": "/tools/speed-converter"
+    },
+    {
+      "slug": "temperature-converter",
+      "category": "conversion",
+      "title": {
+        "zh-CN": "温度换算器",
+        "en-US": "Temperature Converter"
+      },
+      "description": {
+        "zh-CN": "在线温度换算：摄氏度、华氏度、开氏度、兰氏度、列氏度实时互转",
+        "en-US": "Convert between Celsius, Fahrenheit, Kelvin, Rankine and Réaumur in real time"
+      },
+      "keywords": [
+        "温度换算",
+        "温度转换",
+        "摄氏度",
+        "华氏度",
+        "开氏度",
+        "兰氏度",
+        "列氏度",
+        "换算器",
+        "tooltag",
+        "temperature converter",
+        "celsius",
+        "fahrenheit",
+        "kelvin",
+        "rankine",
+        "reaumur",
+        "temperature conversion"
+      ],
+      "path": "/tools/temperature-converter"
+    },
+    {
+      "slug": "data-size-converter",
+      "category": "conversion",
+      "title": {
+        "zh-CN": "数据大小换算器",
+        "en-US": "Data Size Converter"
+      },
+      "description": {
+        "zh-CN": "在线数据大小单位换算：比特、字节、KB、MB、GB、TB、PB 二进制实时互转",
+        "en-US": "Convert between data size units in real time: bit, byte, KB, MB, GB, TB and PB using binary units"
+      },
+      "keywords": [
+        "数据大小换算",
+        "存储单位换算",
+        "bit",
+        "byte",
+        "KB",
+        "MB",
+        "GB",
+        "TB",
+        "PB",
+        "换算器",
+        "tooltag",
+        "data size converter",
+        "storage unit conversion",
+        "binary"
+      ],
+      "path": "/tools/data-size-converter"
+    },
+    {
+      "slug": "power-converter",
+      "category": "conversion",
+      "title": {
+        "zh-CN": "功率换算器",
+        "en-US": "Power Converter"
+      },
+      "description": {
+        "zh-CN": "在线功率单位换算：瓦、千瓦、米制/英制马力、千卡/秒、英热单位/秒等实时互转",
+        "en-US": "Convert between power units in real time: watt, kilowatt, metric/mechanical horsepower, kcal/s, Btu/s and more"
+      },
+      "keywords": [
+        "功率换算",
+        "功率单位换算",
+        "瓦",
+        "千瓦",
+        "马力",
+        "千卡每秒",
+        "英热单位",
+        "牛顿米每秒",
+        "换算器",
+        "tooltag",
+        "power converter",
+        "power unit conversion",
+        "watt",
+        "kilowatt",
+        "horsepower",
+        "kcal/s",
+        "btu/s",
+        "newton meter per second"
+      ],
+      "path": "/tools/power-converter"
+    },
+    {
+      "slug": "xml-formatter",
+      "category": "data-processing",
+      "title": {
+        "zh-CN": "XML格式化",
+        "en-US": "XML Formatter"
+      },
+      "description": {
+        "zh-CN": "XML 格式化和压缩工具",
+        "en-US": "XML formatting and compression tool"
+      },
+      "keywords": [
+        "xml格式化",
+        "xml压缩",
+        "xml处理",
+        "格式转换",
+        "tooltag",
+        "xml formatting",
+        "xml compression",
+        "xml processing",
+        "format conversion"
+      ],
+      "path": "/tools/xml-formatter"
+    },
+    {
+      "slug": "sql-formatter",
+      "category": "data-processing",
+      "title": {
+        "zh-CN": "SQL 格式化",
+        "en-US": "SQL Formatter"
+      },
+      "description": {
+        "zh-CN": "SQL 格式化、压缩与参数填充工具（支持 MyBatis 参数）",
+        "en-US": "SQL formatting, minify and parameter filling tool (MyBatis params supported)"
+      },
+      "keywords": [
+        "sql格式化",
+        "sql压缩",
+        "sql参数填充",
+        "mybatis",
+        "数据库",
+        "tooltag",
+        "sql formatter",
+        "sql minify",
+        "sql parameter fill",
+        "database"
+      ],
+      "path": "/tools/sql-formatter"
+    },
+    {
+      "slug": "diff",
+      "category": "conversion",
+      "title": {
+        "zh-CN": "文件对比",
+        "en-US": "File Diff"
+      },
+      "description": {
+        "zh-CN": "文本文件对比工具，可比较两个文件或文本内容的差异",
+        "en-US": "Text file comparison tool, comparing differences between two files or text content"
+      },
+      "keywords": [
+        "文本对比",
+        "文件对比",
+        "差异比较",
+        "代码对比",
+        "tooltag",
+        "text comparison",
+        "file comparison",
+        "difference comparison",
+        "code comparison"
+      ],
+      "path": "/tools/diff"
+    },
+    {
+      "slug": "doc-converter",
+      "category": "conversion",
+      "title": {
+        "zh-CN": "文档转Markdown",
+        "en-US": "Doc to Markdown"
+      },
+      "description": {
+        "zh-CN": "将 Word、PDF、PPT、Excel、EPUB 等文档转换为 Markdown 格式",
+        "en-US": "Convert Word, PDF, PPT, Excel, EPUB documents to Markdown format"
+      },
+      "keywords": [
+        "文档转换",
+        "markdown",
+        "pdf转markdown",
+        "word转markdown",
+        "文件转换",
+        "在线工具",
+        "tooltag",
+        "document conversion",
+        "pdf to markdown",
+        "word to markdown",
+        "file conversion",
+        "online tool"
+      ],
+      "path": "/tools/doc-converter"
+    },
+    {
+      "slug": "encrypt-all",
+      "category": "encrypt",
+      "title": {
+        "zh-CN": "加密工具",
+        "en-US": "Encrypt Tool"
+      },
+      "description": {
+        "zh-CN": "多种加密算法集合工具",
+        "en-US": "Multiple encryption algorithms collection tool"
+      },
+      "keywords": [
+        "加密工具",
+        "多种加密算法",
+        "开发工具",
+        "安全工具",
+        "tooltag",
+        "encryption tool",
+        "multiple encryption algorithms",
+        "development tool",
+        "security tool"
+      ],
+      "path": "/tools/encrypt-all"
+    },
+    {
+      "slug": "rc4",
+      "category": "encrypt",
+      "title": {
+        "zh-CN": "RC4加密",
+        "en-US": "RC4 Encrypt"
+      },
+      "description": {
+        "zh-CN": "RC4 流加密算法工具",
+        "en-US": "RC4 stream encryption algorithm tool"
+      },
+      "keywords": [
+        "rc4加密",
+        "流加密",
+        "加密算法",
+        "安全工具",
+        "tooltag",
+        "rc4 encryption",
+        "stream cipher",
+        "encryption algorithm",
+        "security tool"
+      ],
+      "path": "/tools/rc4"
+    },
+    {
+      "slug": "rabbit",
+      "category": "encrypt",
+      "title": {
+        "zh-CN": "Rabbit加密",
+        "en-US": "Rabbit Encrypt"
+      },
+      "description": {
+        "zh-CN": "Rabbit 高速流加密工具",
+        "en-US": "Rabbit high-speed stream encryption tool"
+      },
+      "keywords": [
+        "rabbit加密",
+        "流加密",
+        "高速加密",
+        "安全工具",
+        "tooltag",
+        "rabbit encryption",
+        "stream cipher",
+        "high-speed encryption",
+        "security tool"
+      ],
+      "path": "/tools/rabbit"
+    },
+    {
+      "slug": "aes",
+      "category": "encrypt",
+      "title": {
+        "zh-CN": "AES加密",
+        "en-US": "AES Encrypt"
+      },
+      "description": {
+        "zh-CN": "AES 加密解密工具",
+        "en-US": "AES encryption and decryption tool"
+      },
+      "keywords": [
+        "aes加密",
+        "对称加密",
+        "安全算法",
+        "加密解密",
+        "tooltag",
+        "aes encryption",
+        "symmetric encryption",
+        "security algorithm",
+        "encryption decryption"
+      ],
+      "path": "/tools/aes"
+    },
+    {
+      "slug": "des",
+      "category": "encrypt",
+      "title": {
+        "zh-CN": "DES加密",
+        "en-US": "DES Encrypt"
+      },
+      "description": {
+        "zh-CN": "DES 加密解密工具",
+        "en-US": "DES encryption and decryption tool"
+      },
+      "keywords": [
+        "des加密",
+        "对称加密",
+        "数据加密标准",
+        "加密解密",
+        "tooltag",
+        "des encryption",
+        "symmetric encryption",
+        "data encryption standard",
+        "encryption decryption"
+      ],
+      "path": "/tools/des"
+    },
+    {
+      "slug": "md5",
+      "category": "encrypt",
+      "title": {
+        "zh-CN": "MD5加密",
+        "en-US": "MD5 Encrypt"
+      },
+      "description": {
+        "zh-CN": "MD5 哈希计算工具",
+        "en-US": "MD5 hash calculation tool"
+      },
+      "keywords": [
+        "md5加密",
+        "哈希算法",
+        "摘要算法",
+        "数据校验",
+        "tooltag",
+        "md5 encryption",
+        "hash algorithm",
+        "digest algorithm",
+        "data verification"
+      ],
+      "path": "/tools/md5"
+    },
+    {
+      "slug": "base64",
+      "category": "encrypt",
+      "title": {
+        "zh-CN": "Base64编码",
+        "en-US": "Base64 Encode"
+      },
+      "description": {
+        "zh-CN": "Base64 编码解码工具",
+        "en-US": "Base64 encoding and decoding tool"
+      },
+      "keywords": [
+        "base64编码",
+        "base64解码",
+        "编码解码",
+        "开发工具",
+        "tooltag",
+        "base64 encoding",
+        "base64 decoding",
+        "encoding decoding",
+        "development tool"
+      ],
+      "path": "/tools/base64"
+    },
+    {
+      "slug": "url-encode",
+      "category": "encrypt",
+      "title": {
+        "zh-CN": "URL编码",
+        "en-US": "URL Encode"
+      },
+      "description": {
+        "zh-CN": "URL 编码解码工具",
+        "en-US": "URL encoding and decoding tool"
+      },
+      "keywords": [
+        "url编码",
+        "url解码",
+        "编码转换",
+        "开发工具",
+        "tooltag",
+        "url encoding",
+        "url decoding",
+        "encoding conversion",
+        "development tool"
+      ],
+      "path": "/tools/url-encode"
+    },
+    {
+      "slug": "utf8-encode",
+      "category": "encrypt",
+      "title": {
+        "zh-CN": "UTF-8编码",
+        "en-US": "UTF-8 Encode"
+      },
+      "description": {
+        "zh-CN": "UTF-8 编码解码工具",
+        "en-US": "UTF-8 encoding and decoding tool"
+      },
+      "keywords": [
+        "utf8编码",
+        "utf8解码",
+        "编码转换",
+        "开发工具",
+        "tooltag",
+        "utf8 encoding",
+        "utf8 decoding",
+        "encoding conversion",
+        "development tool"
+      ],
+      "path": "/tools/utf8-encode"
+    },
+    {
+      "slug": "sha",
+      "category": "encrypt",
+      "title": {
+        "zh-CN": "SHA加密",
+        "en-US": "SHA Encrypt"
+      },
+      "description": {
+        "zh-CN": "SHA 安全散列算法工具，支持多种SHA变体",
+        "en-US": "SHA secure hash algorithm tool, supporting multiple SHA variants"
+      },
+      "keywords": [
+        "sha加密",
+        "哈希算法",
+        "安全算法",
+        "加密工具",
+        "tooltag",
+        "sha encryption",
+        "hash algorithm",
+        "security algorithm",
+        "encryption tool"
+      ],
+      "path": "/tools/sha"
+    },
+    {
+      "slug": "jwt",
+      "category": "encrypt",
+      "title": {
+        "zh-CN": "JWT 解析/生成",
+        "en-US": "JWT Parser/Generator"
+      },
+      "description": {
+        "zh-CN": "JWT 在线解析与生成工具，支持 HS/RS/ES/PS 等多种算法",
+        "en-US": "Online JWT parse & generate tool, supporting HS/RS/ES/PS algorithms"
+      },
+      "keywords": [
+        "jwt",
+        "json web token",
+        "令牌解析",
+        "令牌生成",
+        "签名验证",
+        "tooltag",
+        "token parser",
+        "token generator",
+        "signature verify"
+      ],
+      "path": "/tools/jwt"
+    },
+    {
+      "slug": "text-deduplication",
+      "category": "data-processing",
+      "title": {
+        "zh-CN": "文本去重分隔",
+        "en-US": "Text Deduplication"
+      },
+      "description": {
+        "zh-CN": "支持根据不同分隔符进行文本去重和重新分隔的工具",
+        "en-US": "Tool to remove duplicates and reformat text based on different separators"
+      },
+      "keywords": [
+        "文本去重",
+        "文本处理",
+        "分隔符处理",
+        "文本工具",
+        "tooltag",
+        "text deduplication",
+        "text processing",
+        "separator processing",
+        "text tool"
+      ],
+      "path": "/tools/text-deduplication"
+    },
+    {
+      "slug": "text-split",
+      "category": "data-processing",
+      "title": {
+        "zh-CN": "文本分隔工具",
+        "en-US": "Text Splitter"
+      },
+      "description": {
+        "zh-CN": "按分隔符把文本拆成一行一项，支持逐行复制与整体下载",
+        "en-US": "Split text into one item per line by a separator, with per-line copy and download"
+      },
+      "keywords": [
+        "文本分隔",
+        "分隔符",
+        "拆分文本",
+        "逗号分隔",
+        "换行分隔",
+        "逐行复制",
+        "文本下载",
+        "tooltag",
+        "text splitter",
+        "separator",
+        "split text",
+        "delimiter",
+        "comma separated",
+        "newline separated",
+        "copy lines",
+        "download text"
+      ],
+      "path": "/tools/text-split"
+    },
+    {
+      "slug": "find-duplicates",
+      "category": "data-processing",
+      "title": {
+        "zh-CN": "多文本寻找重复项",
+        "en-US": "Find Duplicates in Multiple Texts"
+      },
+      "description": {
+        "zh-CN": "输入左右文本，找出重复项并统计占比",
+        "en-US": "Enter left/right text to find duplicates and compute ratios"
+      },
+      "keywords": [
+        "重复项",
+        "查重",
+        "文本对比",
+        "重复文本",
+        "tooltag",
+        "duplicates",
+        "find duplicate",
+        "text compare",
+        "duplicate text"
+      ],
+      "path": "/tools/find-duplicates"
+    },
+    {
+      "slug": "text-editor",
+      "category": "data-processing",
+      "title": {
+        "zh-CN": "纯文本编辑器",
+        "en-US": "Plain Text Editor"
+      },
+      "description": {
+        "zh-CN": "支持列选择、列式编辑、关键词搜索替换与行数/字符统计的纯文本编辑器",
+        "en-US": "Plain-text editor with column selection, column editing, keyword search & replace, and line/char statistics"
+      },
+      "keywords": [
+        "纯文本编辑器",
+        "文本处理",
+        "列式编辑",
+        "查找替换",
+        "文本统计",
+        "tooltag",
+        "plain text editor",
+        "text processing",
+        "column editing",
+        "find replace",
+        "text statistics"
+      ],
+      "path": "/tools/text-editor"
+    },
+    {
+      "slug": "paper-size",
+      "category": "utility",
+      "title": {
+        "zh-CN": "纸张大小查询",
+        "en-US": "Paper Size Query"
+      },
+      "description": {
+        "zh-CN": "纸张尺寸查询工具，包含A、B、C系列纸张规格",
+        "en-US": "Query A/B/C paper sizes, photo sizes (inch/mm) and unit conversion"
+      },
+      "keywords": [
+        "纸张尺寸",
+        "纸张规格",
+        "A系列",
+        "B系列",
+        "C系列",
+        "tooltag",
+        "paper size",
+        "paper specifications",
+        "A series",
+        "B series",
+        "C series"
+      ],
+      "path": "/tools/paper-size"
+    },
+    {
+      "slug": "ip",
+      "category": "education",
+      "title": {
+        "zh-CN": "IP 科普工具",
+        "en-US": "IP Guide"
+      },
+      "description": {
+        "zh-CN": "IP 地址科普：查看出口 IP、理解 IP 与网段、CIDR 网段分析与归属查询",
+        "en-US": "IP guide: outbound IP, IP & subnet explained, CIDR analysis and subnet lookup"
+      },
+      "keywords": [
+        "IP",
+        "网段",
+        "CIDR",
+        "子网",
+        "出口IP",
+        "子网划分",
+        "tooltag",
+        "subnet",
+        "network",
+        "outbound IP",
+        "subnetting"
+      ],
+      "path": "/tools/ip"
+    },
+    {
+      "slug": "english-listening",
+      "category": "education",
+      "title": {
+        "zh-CN": "常用英文听力报读",
+        "en-US": "Common English Listening"
+      },
+      "description": {
+        "zh-CN": "常用英文单词听力报读：场景组多选、可设停顿与播放次数，卡片英文+中文上下展示",
+        "en-US": "Read common English words aloud: multi-select scenarios, adjustable pause and play count, cards show English top + Chinese bottom."
+      },
+      "keywords": [
+        "英文听力",
+        "单词报读",
+        "听读",
+        "跟读",
+        "英语单词",
+        "english listening",
+        "tooltag",
+        "word reading",
+        "shadowing",
+        "english words",
+        "read aloud"
+      ],
+      "path": "/tools/english-listening"
+    },
+    {
+      "slug": "phonetic",
+      "category": "education",
+      "title": {
+        "zh-CN": "国际音标 48 个",
+        "en-US": "48 IPA Phonemes"
+      },
+      "description": {
+        "zh-CN": "48 个国际音标速查与听读：单元音/双元音/辅音分类，卡片展示例词音标，点击即播报跟读",
+        "en-US": "Look up and listen to 48 IPA phonemes: vowels/consonants by type, example-word cards with IPA, click to play and shadow."
+      },
+      "keywords": [
+        "国际音标",
+        "音标",
+        "IPA",
+        "元音",
+        "辅音",
+        "英语发音",
+        "phonetic",
+        "tooltag",
+        "ipa",
+        "phoneme",
+        "vowel",
+        "consonant",
+        "english pronunciation"
+      ],
+      "path": "/tools/phonetic"
+    },
+    {
+      "slug": "number-listening",
+      "category": "education",
+      "title": {
+        "zh-CN": "数字听力练习",
+        "en-US": "Number Listening"
+      },
+      "description": {
+        "zh-CN": "随机生成数字并用英语朗读，训练英文数字听力：可调范围、数量、语速与停顿",
+        "en-US": "Generate random numbers and read them aloud in English to train your number listening: adjustable range, count, rate and pause"
+      },
+      "keywords": [
+        "数字听力",
+        "英语听力",
+        "数字朗读",
+        "听写",
+        "number listening",
+        "tooltag",
+        "English listening",
+        "number dictation",
+        "read numbers"
+      ],
+      "path": "/tools/number-listening"
+    },
+    {
+      "slug": "dns",
+      "category": "education",
+      "title": {
+        "zh-CN": "DNS 查询",
+        "en-US": "DNS Lookup"
+      },
+      "description": {
+        "zh-CN": "DNS 记录查询：支持 A / AAAA / CNAME / MX / TXT / NS / SOA / PTR / SRV / CAA，含多供应商与本地脚本",
+        "en-US": "DNS record lookup: A / AAAA / CNAME / MX / TXT / NS / SOA / PTR / SRV / CAA, with multiple providers and a local script"
+      },
+      "keywords": [
+        "DNS",
+        "域名",
+        "解析",
+        "A记录",
+        "MX",
+        "TXT",
+        "NS",
+        "CNAME",
+        "查询",
+        "tooltag",
+        "domain",
+        "resolve",
+        "A record",
+        "lookup"
+      ],
+      "path": "/tools/dns"
+    },
+    {
+      "slug": "curl",
+      "category": "command",
+      "title": {
+        "zh-CN": "CURL命令",
+        "en-US": "CURL Command"
+      },
+      "description": {
+        "zh-CN": "CURL 命令生成和测试工具",
+        "en-US": "CURL command generation and testing tool"
+      },
+      "keywords": [
+        "curl命令",
+        "http请求",
+        "网络调试",
+        "开发工具",
+        "tooltag",
+        "curl command",
+        "http request",
+        "network debugging",
+        "development tool"
+      ],
+      "path": "/tools/curl"
+    },
+    {
+      "slug": "url-edit",
+      "category": "command",
+      "title": {
+        "zh-CN": "URL编辑工具",
+        "en-US": "URL Edit Tool"
+      },
+      "description": {
+        "zh-CN": "URL 编辑、参数修改与 cURL 生成工具",
+        "en-US": "URL editing, parameter modification and cURL generation tool"
+      },
+      "keywords": [
+        "url编辑",
+        "url参数",
+        "curl生成",
+        "请求调试",
+        "开发工具",
+        "tooltag",
+        "url edit",
+        "url params",
+        "curl generator",
+        "request debugging",
+        "dev tool"
+      ],
+      "path": "/tools/url-edit"
+    },
+    {
+      "slug": "qr-code",
+      "category": "command",
+      "title": {
+        "zh-CN": "二维码生成器",
+        "en-US": "QR Code Generator"
+      },
+      "description": {
+        "zh-CN": "生成和下载二维码工具",
+        "en-US": "QR code generation and download tool"
+      },
+      "keywords": [
+        "二维码生成",
+        "qr码",
+        "扫码",
+        "在线生成",
+        "tooltag",
+        "qr code generator",
+        "qr code",
+        "scanning",
+        "online generation"
+      ],
+      "path": "/tools/qr-code"
+    },
+    {
+      "slug": "image-converter",
+      "category": "image-processing",
+      "title": {
+        "zh-CN": "图片转换器",
+        "en-US": "Image Converter"
+      },
+      "description": {
+        "zh-CN": "图片格式转换工具，支持JPG、PNG、WebP等格式之间相互转换，并可调节输出质量",
+        "en-US": "Image format conversion tool, supporting conversion between JPG, PNG, WebP formats with adjustable output quality"
+      },
+      "keywords": [
+        "图片转换",
+        "格式转换",
+        "jpg转png",
+        "png转webp",
+        "tooltag",
+        "image converter",
+        "format conversion",
+        "jpg to png",
+        "png to webp"
+      ],
+      "path": "/tools/image-converter"
+    },
+    {
+      "slug": "ocr",
+      "category": "image-processing",
+      "title": {
+        "zh-CN": "图片转文字",
+        "en-US": "Image to Text (OCR)"
+      },
+      "description": {
+        "zh-CN": "浏览器本地运行的 OCR 文字识别工具，提供 Transformer.js（英文 TrOCR）与 Tesseract.js（多语言，含中文）两种引擎，支持上传、粘贴（Ctrl/⌘+V）、拖拽或 URL 输入图片，文字在本地识别、隐私不上传服务器，并支持自定义模型 ID/URL。",
+        "en-US": "A browser-local OCR tool with two engines: Transformer.js (English TrOCR) and Tesseract.js (multilingual, including Chinese). Upload, paste (Ctrl/⌘+V), drag, or load by URL; text is recognized locally for privacy, and custom model IDs/URLs are supported."
+      },
+      "keywords": [
+        "OCR",
+        "图片转文字",
+        "文字识别",
+        "本地识别",
+        "TrOCR",
+        "transformer.js",
+        "在线工具",
+        "tooltag",
+        "image to text",
+        "text recognition",
+        "local recognition",
+        "online tool"
+      ],
+      "path": "/tools/ocr"
+    },
+    {
+      "slug": "img-nine-crop",
+      "category": "image-processing",
+      "title": {
+        "zh-CN": "九宫格切图",
+        "en-US": "Nine-Grid Image Cropper"
+      },
+      "description": {
+        "zh-CN": "在线九宫格切图工具，将一张图片按行列均匀分割成多张小图，支持自定义行列数、输出格式与打包下载",
+        "en-US": "Split any image into a grid of smaller tiles online. Customize rows/cols (3×3 by default), choose PNG/JPEG output, and download tiles individually or as a ZIP."
+      },
+      "keywords": [
+        "九宫格切图",
+        "图片分割",
+        "图片切片",
+        "朋友圈切图",
+        "图片网格",
+        "tooltag",
+        "nine grid",
+        "image splitter",
+        "image slicer",
+        "photo grid",
+        "crop grid"
+      ],
+      "path": "/tools/img-nine-crop"
+    },
+    {
+      "slug": "id-photo",
+      "category": "image-processing",
+      "title": {
+        "zh-CN": "证件照生成",
+        "en-US": "ID Photo Generator"
+      },
+      "description": {
+        "zh-CN": "本地离线生成标准证件照：上传或拍摄人像，自动换底色，选择规格与份数后冲印排版，支持 PNG/PDF 导出与打印",
+        "en-US": "Generate standard ID photos fully offline: upload or capture a portrait, replace the background, pick a size and quantity, then lay out for printing. Export as PNG/PDF or print directly."
+      },
+      "keywords": [
+        "证件照",
+        "登记照",
+        "一寸照",
+        "二寸照",
+        "换底色",
+        "冲印排版",
+        "tooltag",
+        "id photo",
+        "passport photo",
+        "visa photo",
+        "background remover",
+        "print layout"
+      ],
+      "path": "/tools/id-photo"
+    },
+    {
+      "slug": "crontab",
+      "category": "command",
+      "title": {
+        "zh-CN": "Crontab 生成与解析",
+        "en-US": "Crontab Generator & Parser"
+      },
+      "description": {
+        "zh-CN": "Crontab 表达式生成、解析与未来执行时间推算工具，支持标准 Linux/Unix Cron 与 Quartz(Java) 两种格式",
+        "en-US": "Generate, parse and preview future execution times of crontab expressions, supporting both standard Linux/Unix cron and Quartz (Java) formats"
+      },
+      "keywords": [
+        "crontab",
+        "定时任务",
+        "计划任务",
+        "表达式",
+        "执行时间",
+        "quartz",
+        "linux",
+        "tooltag",
+        "scheduler",
+        "cron expression",
+        "execution time"
+      ],
+      "path": "/tools/crontab"
+    },
+    {
+      "slug": "data-analysis",
+      "category": "data-processing",
+      "title": {
+        "zh-CN": "数据分析",
+        "en-US": "Data Analysis"
+      },
+      "description": {
+        "zh-CN": "粘贴或上传表格数据（CSV / TXT / Excel），自动识别数值列与分类列，输出均值、方差、标准差、四分位数、频数、占比等统计，并生成直方图、箱线图、小提琴图、饼图等图表。",
+        "en-US": "Paste or upload tabular data (CSV, TXT, Excel) for automatic descriptive statistics and charts: mean, variance, quartiles, frequency and more."
+      },
+      "keywords": [
+        "数据分析",
+        "统计",
+        "描述性统计",
+        "频数",
+        "直方图",
+        "散点图",
+        "小提琴图",
+        "在线工具",
+        "tooltag",
+        "data analysis",
+        "statistics",
+        "descriptive",
+        "frequency",
+        "histogram",
+        "scatter",
+        "violin plot",
+        "online tool"
+      ],
+      "path": "/tools/data-analysis"
+    },
+    {
+      "slug": "regex",
+      "category": "utility",
+      "title": {
+        "zh-CN": "正则表达式测试",
+        "en-US": "Regex Tester"
+      },
+      "description": {
+        "zh-CN": "正则表达式测试、调试与验证工具",
+        "en-US": "Regex test, debug and validation tool"
+      },
+      "keywords": [
+        "正则表达式",
+        "regex",
+        "正则测试",
+        "匹配",
+        "捕获组",
+        "在线工具",
+        "tooltag",
+        "regular expression",
+        "regex tester",
+        "match",
+        "capture group",
+        "online tool"
+      ],
+      "path": "/tools/regex"
+    },
+    {
+      "slug": "commons",
+      "category": "utility",
+      "title": {
+        "zh-CN": "常用对照表",
+        "en-US": "Common Reference Tables"
+      },
+      "description": {
+        "zh-CN": "ASCII、MIME、HTML 实体、RGB 颜色、HTTP 状态码与运算符优先级等常用编码对照工具",
+        "en-US": "Common encoding reference: ASCII, MIME, HTML entities, RGB colors, HTTP status codes and operator precedence"
+      },
+      "keywords": [
+        "ASCII",
+        "MIME",
+        "HTML实体",
+        "RGB",
+        "HTTP状态码",
+        "运算符优先级",
+        "对照表",
+        "编码",
+        "tooltag",
+        "HTML entity",
+        "HTTP status",
+        "operator precedence",
+        "reference",
+        "encoding"
+      ],
+      "path": "/tools/commons"
+    },
+    {
+      "slug": "line-chart",
+      "category": "data-processing",
+      "title": {
+        "zh-CN": "折线图",
+        "en-US": "Line Chart"
+      },
+      "description": {
+        "zh-CN": "粘贴或上传表格数据（CSV / TXT / Excel），按列筛选后自定义横轴、纵轴与分类列，在线生成可交互折线图。",
+        "en-US": "Paste or upload tabular data (CSV, TXT, Excel), filter by column, then pick the X axis, Y axis and category column to build an interactive line chart."
+      },
+      "keywords": [
+        "折线图",
+        "数据可视化",
+        "图表",
+        "趋势图",
+        "折线",
+        "筛选",
+        "CSV",
+        "Excel",
+        "在线工具",
+        "tooltag",
+        "line chart",
+        "chart",
+        "data visualization",
+        "trend",
+        "filter",
+        "online tool"
+      ],
+      "path": "/tools/line-chart"
+    },
+    {
+      "slug": "funnel-chart",
+      "category": "data-processing",
+      "title": {
+        "zh-CN": "漏斗图",
+        "en-US": "Funnel Chart"
+      },
+      "description": {
+        "zh-CN": "粘贴或上传表格数据（CSV / TXT / Excel），按列筛选后选择步骤列与数值列，在线生成可交互漏斗图，支持步骤筛选、拖拽排序与两种转化率计算。",
+        "en-US": "Paste or upload tabular data (CSV, TXT, Excel), filter by column, then pick the step and value columns to build an interactive funnel chart with step filtering, drag-to-reorder and two conversion-rate modes."
+      },
+      "keywords": [
+        "漏斗图",
+        "转化率",
+        "数据可视化",
+        "漏斗分析",
+        "筛选",
+        "CSV",
+        "Excel",
+        "在线工具",
+        "tooltag",
+        "funnel chart",
+        "conversion rate",
+        "data visualization",
+        "funnel analysis",
+        "filter",
+        "online tool"
+      ],
+      "path": "/tools/funnel-chart"
+    },
+    {
+      "slug": "websocket-test",
+      "category": "utility",
+      "title": {
+        "zh-CN": "WebSocket 测试",
+        "en-US": "WebSocket Test"
+      },
+      "description": {
+        "zh-CN": "浏览器原生 WebSocket 客户端：连接 ws/wss 服务、发送与接收消息、查看实时日志",
+        "en-US": "Browser-native WebSocket client: connect to ws/wss services, send and receive messages, view live logs"
+      },
+      "keywords": [
+        "WebSocket",
+        "ws",
+        "wss",
+        "长连接",
+        "实时通信",
+        "客户端",
+        "测试",
+        "调试",
+        "tooltag",
+        "persistent connection",
+        "realtime",
+        "client",
+        "test",
+        "debug"
+      ],
+      "path": "/tools/websocket-test"
+    },
+    {
+      "slug": "sse-test",
+      "category": "utility",
+      "title": {
+        "zh-CN": "SSE 测试",
+        "en-US": "SSE Test"
+      },
+      "description": {
+        "zh-CN": "在浏览器中订阅 SSE（Server-Sent Events）事件流，支持自定义请求方法、请求头与请求体，实时解析并展示事件。",
+        "en-US": "Subscribe from your browser to an SSE (Server-Sent Events) stream, with custom method, headers and body, parsing and displaying events in real time."
+      },
+      "keywords": [
+        "SSE",
+        "EventSource",
+        "Server-Sent Events",
+        "事件流",
+        "实时",
+        "订阅",
+        "测试",
+        "tooltag",
+        "event stream",
+        "realtime",
+        "subscribe",
+        "test"
+      ],
+      "path": "/tools/sse-test"
+    }
+  ]
+}

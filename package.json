@@ -1,0 +1,36 @@
+{
+  "name": "@tooltag/cli",
+  "version": "0.1.0",
+  "description": "ToolTag CLI — open ToolTag web tools with local data, plus a few local text utilities",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "tooltag": "dist/cli.js"
+  },
+  "files": [
+    "dist",
+    "catalog.json"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsx src/cli.ts",
+    "typecheck": "tsc --noEmit",
+    "gen:catalog": "node scripts/gen-catalog.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "dependencies": {
+    "lz-string": "^1.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

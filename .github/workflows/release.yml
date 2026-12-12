@@ -1,0 +1,45 @@
+name: release
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+
+      - name: Pack
+        run: |
+          npm pack
+          ls -la *.tgz
+
+      - name: Checksums
+        run: |
+          ASSET=$(ls *.tgz)
+          shasum -a 256 "$ASSET" > SHASUMS256.txt
+          cat SHASUMS256.txt
+
+      - name: Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            *.tgz
+            SHASUMS256.txt
+            install.sh
+            install.ps1
+          generate_release_notes: true

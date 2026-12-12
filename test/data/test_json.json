@@ -1,0 +1,81 @@
+{
+  "name": "tooltag-cli-test",
+  "version": "0.1.0",
+  "description": "用于本地验证 tooltag show / tooltag json 的示例数据，覆盖常见 JSON 形态",
+  "enabled": true,
+  "count": 42,
+  "ratio": 0.75,
+  "empty": null,
+  "tags": ["json", "cli", "工具", "测试"],
+  "nested": {
+    "level1": {
+      "level2": {
+        "level3": {
+          "deep": "嵌套三层",
+          "list": [1, 2, 3]
+        }
+      }
+    }
+  },
+  "users": [
+    {
+      "id": 1,
+      "name": "张三",
+      "email": "zhangsan@example.com",
+      "roles": ["admin", "editor"],
+      "active": true,
+      "profile": {
+        "age": 30,
+        "city": "上海",
+        "website": null
+      }
+    },
+    {
+      "id": 2,
+      "name": "李四",
+      "email": "lisi@example.com",
+      "roles": ["viewer"],
+      "active": false,
+      "profile": {
+        "age": 25,
+        "city": "深圳",
+        "website": "https://example.com/lisi"
+      }
+    },
+    {
+      "id": 3,
+      "name": "Alice",
+      "email": "alice@example.com",
+      "roles": ["editor"],
+      "active": true,
+      "profile": {
+        "age": 28,
+        "city": "Beijing",
+        "website": "https://example.com/alice"
+      }
+    }
+  ],
+  "matrix": [
+    [1, 2, 3],
+    [4, 5, 6],
+    [7, 8, 9]
+  ],
+  "escaped": "引号\"反斜杠\\换行\n制表\t结尾",
+  "unicode": "中文 / 日本語 / emoji 🚀🎉 / 特殊符号 ©®™",
+  "numbers": {
+    "int": 0,
+    "negative": -17,
+    "large": 9007199254740991,
+    "float": 3.141592653589793,
+    "exponent": 1.5e10
+  },
+  "metadata": {
+    "createdAt": "2026-01-01T00:00:00.000Z",
+    "updatedAt": "2026-12-12T00:00:00.000Z",
+    "source": "tooltag-cli/test/data",
+    "schema": {
+      "type": "object",
+      "required": ["name", "version"]
+    }
+  }
+}
