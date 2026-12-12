@@ -429,4 +429,13 @@ make catalog              # 等价于 npm run gen:catalog -- --fe ../tooltag-fe
 
 ## 许可
 
-MIT
+本项目代码采用 **MIT**。
+
+打包产物 `dist/cli.js` 内联了两个第三方依赖，它们的许可证随发布包一并分发，详见 [`THIRD-PARTY-NOTICES.md`](./THIRD-PARTY-NOTICES.md)：
+
+| 依赖 | 许可证 | 说明 |
+|---|---|---|
+| [lz-string](https://github.com/pieroxy/lz-string) | MIT | 链接载荷压缩，与网页端同库 |
+| [fuse.js](https://github.com/krisk/Fuse) | Apache-2.0 | 帮助搜索，与前端侧边栏同配置 |
+
+两者都是宽松许可证，允许商用与闭源分发；Apache-2.0 的附加义务仅限于保留版权声明、附带许可证副本，且 fuse.js 未提供 NOTICE 文件。本项目自身不因依赖 Apache-2.0 代码而需要开源。

@@ -9,7 +9,8 @@
   },
   "files": [
     "dist",
-    "catalog.json"
+    "catalog.json",
+    "THIRD-PARTY-NOTICES.md"
   ],
   "engines": {
     "node": ">=18"
