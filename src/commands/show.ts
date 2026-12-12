@@ -41,6 +41,8 @@ export async function showCommand(argv: string[]): Promise<number> {
   let input: string | undefined;
   if (typeof flags.file === 'string') input = readFileOrFail(flags.file);
   else input = await resolveInput(positionals[1]);
+  // 键盘输入为空（或脚本里 stdin 是空管道）时，等同于「只打开页面」
+  if (input !== undefined && input.trim() === '') input = undefined;
 
   const options: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(flags)) {
