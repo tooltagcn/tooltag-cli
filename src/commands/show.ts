@@ -3,7 +3,7 @@ import { openUrl } from '../lib/browser';
 import { findTool, suggestSlugs } from '../lib/catalog';
 import { CliError, EXIT } from '../lib/errors';
 import { SHOW_HELP } from '../lib/help';
-import { readFileOrFail, resolveInput } from '../lib/io';
+import { readSourceResult, readStdin, stdinIsPiped, type SourceResult } from '../lib/io';
 import { deliver } from '../lib/transport';
 
 const KNOWN_FLAGS = new Set(['file', 'help', 'print-url', 'open', 'force', 'browser']);
@@ -18,6 +18,22 @@ function resolveSlug(target: string): string {
   }
   if (value.startsWith('/tools/')) return value.slice('/tools/'.length).replace(/\/+$/, '');
   return value.replace(/^\/+/, '');
+}
+
+/** 二进制文件无法通过文本通道传输：提示用户到页面里手动上传。 */
+function warnBinary(kind: string): void {
+  const label = kind === 'binary' ? '该文件看起来是二进制' : `该文件是二进制（.${kind}）`;
+  process.stderr.write(
+    `${label}，tooltag 只能传文本内容。\n` +
+      '已打开工具页面，请在该页面里手动上传文件；表格类文件也可以先另存为 CSV。\n'
+  );
+}
+
+/** 输入来源：显式路径 → stdin（管道）→ 无输入。二进制不抛错，交给调用方降级。 */
+async function resolveForShow(source: string | undefined): Promise<SourceResult> {
+  if (source !== undefined) return readSourceResult(source);
+  if (stdinIsPiped()) return { text: await readStdin() };
+  return {};
 }
 
 export async function showCommand(argv: string[]): Promise<number> {
@@ -39,8 +55,15 @@ export async function showCommand(argv: string[]): Promise<number> {
   }
 
   let input: string | undefined;
-  if (typeof flags.file === 'string') input = readFileOrFail(flags.file);
-  else input = await resolveInput(positionals[1]);
+  const source = typeof flags.file === 'string' ? flags.file : positionals[1];
+  const resolved = await resolveForShow(source);
+
+  if (resolved.binaryKind) {
+    warnBinary(resolved.binaryKind);
+  } else {
+    input = resolved.text;
+  }
+
   // 键盘输入为空（或脚本里 stdin 是空管道）时，等同于「只打开页面」
   if (input !== undefined && input.trim() === '') input = undefined;
 

@@ -239,11 +239,11 @@ ms:   1765500000000
 # JSON：填充并打开
 $ tooltag show json test/data/test_json.json
 
+# 折线图：CSV 直接送进页面
+$ tooltag show line-chart test/data/chart_series.csv
+
 # 文本对比：打开空白页，粘贴两段文本
 $ tooltag show diff
-
-# 折线图：打开空白页，在页面内粘贴 / 导入 CSV
-$ tooltag show line-chart
 
 # 管道
 $ cat test/data/test_json.json | tooltag show json
@@ -255,7 +255,17 @@ $ tooltag show json '{"a":1}'
 $ tooltag show diff
 ```
 
-`show` 只传文本内容。`.xlsx` 是二进制，CLI 不支持直传——在网页工具里点「导入」选择文件，或先另存为 CSV。图表类工具的入参是结构化表格状态，目前需要打开后在页面内导入。
+`show` 只传文本内容。表格类工具（折线图、数据分析等）接收 CSV / TSV 文本，列名由首行自动识别。
+
+**二进制文件会被拦下并提示**：`.xlsx`、`.pdf`、图片等无法通过文本通道传输，CLI 不会发送垃圾数据，而是提示你在页面里手动上传：
+
+```bash
+$ tooltag show json report.xlsx
+该文件是二进制（.xlsx），tooltag 只能传文本内容。
+已打开工具页面，请在该页面里手动上传文件；表格类文件也可以先另存为 CSV。
+```
+
+同样的提示对本地命令生效（`tooltag json fmt report.xlsx` 会以退出码 2 结束），避免把二进制当文本读出一堆乱码。
 
 常用选项：
 
@@ -333,6 +343,7 @@ $ tooltag tools json --json
 |---|---|
 | `test_json.json` | 通用 JSON 样本：嵌套、数组、Unicode、转义、null、超大整数 |
 | `diff_before.json` / `diff_after.json` | 一组相近的部署配置，用于演示 `diff` 的可读输出 |
+| `chart_series.csv` | 六个月的下单量与营收，用于演示 `show line-chart` |
 
 ```bash
 tooltag json validate test/data/test_json.json

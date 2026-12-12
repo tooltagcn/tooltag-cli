@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { binaryNotice, isBinaryPath, looksBinary } from './binary';
 import { CliError } from './errors';
 
 export function stdinIsPiped(): boolean {
@@ -20,16 +21,40 @@ export function readStdin(): Promise<string> {
  *   - 存在同名文件 → 读文件
  *   - 否则视为字面量
  */
-export async function readSource(raw: string): Promise<string> {
-  if (raw === '-') return readStdin();
+export interface SourceResult {
+  text?: string;
+  /** 命中二进制时给出类型（扩展名，或 binary 表示内容嗅探） */
+  binaryKind?: string;
+}
+
+/**
+ * 与 readSource 相同的解析顺序，但不抛错：
+ * 命中二进制时返回 binaryKind，由调用方决定是报错还是降级。
+ */
+export async function readSourceResult(raw: string): Promise<SourceResult> {
+  if (raw === '-') return { text: await readStdin() };
+
+  const binaryExt = isBinaryPath(raw);
+  if (binaryExt) return { binaryKind: binaryExt };
+
   try {
     const stat = fs.statSync(raw);
-    if (stat.isFile()) return fs.readFileSync(raw, 'utf8');
+    if (stat.isFile()) {
+      const text = fs.readFileSync(raw, 'utf8');
+      if (looksBinary(text)) return { binaryKind: 'binary' };
+      return { text };
+    }
     throw new CliError(`不是文件: ${raw}`, 2);
   } catch (err) {
     if (err instanceof CliError) throw err;
-    return raw;
+    return { text: raw };
   }
+}
+
+export async function readSource(raw: string): Promise<string> {
+  const result = await readSourceResult(raw);
+  if (result.binaryKind) throw new CliError(binaryNotice(result.binaryKind), 2);
+  return result.text ?? '';
 }
 
 export function readFileOrFail(file: string): string {
