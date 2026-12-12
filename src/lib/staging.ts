@@ -40,7 +40,7 @@ export function stagePayload(slug: string, payload: string): string {
     fs.mkdirSync(STAGING_DIR, { recursive: true });
     fs.writeFileSync(file, payload, 'utf8');
   } catch (err) {
-    throw new CliError(`无法写入暂存文件: ${(err as Error).message}`, 2);
+    throw new CliError(`Cannot write staging file: ${(err as Error).message}`, 2);
   }
   return file;
 }

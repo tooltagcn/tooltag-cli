@@ -10,10 +10,10 @@ export function openUrl(url: string): void {
 
   const result = spawnSync(cmd, args, { stdio: 'ignore', windowsVerbatimArguments: process.platform === 'win32' });
   if (result.error) {
-    throw new CliError(`打开浏览器失败: ${result.error.message}`, EXIT.BROWSER);
+    throw new CliError(`Failed to open the browser: ${result.error.message}`, EXIT.BROWSER);
   }
   if (typeof result.status === 'number' && result.status !== 0) {
-    throw new CliError(`打开浏览器失败: ${cmd} 退出码 ${result.status}`, EXIT.BROWSER);
+    throw new CliError(`Failed to open the browser: ${cmd} exited with ${result.status}`, EXIT.BROWSER);
   }
 }
 

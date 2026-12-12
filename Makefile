@@ -38,7 +38,7 @@ run: node_modules
 	@./node_modules/.bin/tsx src/cli.ts $(ARGS)
 
 test: node_modules
-	@npm run typecheck
+	@npm test
 
 compile: node_modules test
 	@npm run build

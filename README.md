@@ -36,35 +36,62 @@ irm https://raw.githubusercontent.com/tooltagcn/tooltag-cli/main/install.ps1 | i
 
 ```bash
 $ tooltag help
-tooltag — 常用命令行工具：本地处理 JSON / 文本，或把数据交给 ToolTag 可视化打开
+tooltag — 常用命令行工具：本地处理 JSON / 文本，或把本机数据交给 ToolTag 可视化
 
-用法:
-  tooltag <command> [options]
+用法: tooltag <command> [options]
 
-先看:
-  tooltag help               命令总览
-  tooltag help <command>     单个命令的用法
+命令
+  本地工具
+    json  格式化、压缩、校验 JSON
+    diff  逐行对比两个文本文件
+    b64   Base64 编解码
+    url   URL 百分号编解码
+    hash  计算 MD5 / SHA 摘要
+    ts    Unix 时间戳与 ISO-8601 互转
 
-本地工具（支持管道）:
-  json fmt|min|validate      格式化 / 压缩 / 校验 JSON
-  diff <文件A> <文件B>       逐行差异
-  b64 enc|dec                Base64 编解码
-  url enc|dec                URL 百分号编解码
-  hash <md5|sha1|sha256|sha512>
-  ts [时间戳]                Unix 时间戳 ↔ ISO-8601
+  可视化（数据不出本机）
+    show   用本机数据打开 ToolTag 网页工具
+    tools  列出或搜索网页工具
 
-可视化（数据留在本机，不上传远端）:
-  show <工具|URL> [输入]     用本地数据打开 ToolTag 工具页面
-  tools [关键词]             列出 / 搜索工具
+  元命令
+    help  查看帮助、搜索命令
+
+退出码
+  0  成功
+  ...
 ```
 
-单个命令的帮助：
+逐层深入，任意层级都支持 `--help` / `-h`：
 
 ```bash
-$ tooltag help show
-$ tooltag json --help
-$ tooltag show --help
+$ tooltag help show        # 命令页
+$ tooltag help json fmt    # 子命令页
+$ tooltag json fmt --help  # 同上
+$ tooltag --help           # 总览
 ```
+
+### 帮助的搜索、语言与机器可读输出
+
+帮助是一个入口，不是只有总览：**命令名精确命中就打开页面，命中不到自动按关键词搜索**。
+
+```bash
+$ tooltag help 对比
+匹配「对比」的帮助
+
+  diff  逐行对比两个文本文件
+```
+
+| 用法 | 作用 |
+|---|---|
+| `tooltag help` | 总览 |
+| `tooltag help <命令>` | 命令页 |
+| `tooltag help <命令> <子命令>` | 子命令页 |
+| `tooltag help <关键词>` | 搜索（命令名 / 摘要 / 参数 / 选项 / 示例） |
+| `tooltag help --all` | 打印全部命令页 |
+| `tooltag help --json` | 结构化输出，供脚本与 AI 使用 |
+| `tooltag help --lang zh\|en` | 覆盖语言 |
+
+帮助语言默认跟随系统（`zh*` → 中文，其余英文），可用 `--lang` 或 `TOOLTAG_LANG` 覆盖。其余所有运行时输出（错误、提示）统一英文。
 
 ### 输入怎么给
 
@@ -374,16 +401,19 @@ tooltag show json test/data/test_json.json
 |---|---|
 | `TOOLTAG_BASE_URL` | 覆盖站点 origin，默认 `https://tooltag.cn`。仅用于开发时验证前端改动 |
 | `BROWSER` | 指定浏览器可执行文件 |
+| `TOOLTAG_LANG` | 帮助语言：`zh` 或 `en`，默认跟随系统 |
 
 ## 开发
 
 ```bash
 make                      # 列出所有目标
 make run ARGS="json fmt test/data/test_json.json"    # 源码直跑，等同 tooltag
-make test                 # 类型检查
+make test                 # 类型检查 + 帮助系统一致性检查
 make build                # 类型检查 + 编译 + 部署到 ~/.local/bin/tooltag
 make clean
 ```
+
+**新增或修改任何能力前，先读 [`docs/rule/help.md`](./docs/rule/help.md)**：帮助内容由 `src/commands/registry.ts` 与 `src/i18n/locales/*.json` 驱动，`make test` 会断言「命令 ↔ 帮助 ↔ 中英文 key ↔ 示例」全部对齐，缺一项就构建失败。
 
 `make build` 的部署布局与 `install.sh` 一致（`~/.local/share/tooltag/<version>` + `current` 软链 + `~/.local/bin/tooltag`），可用 `DEPLOY_HOME` / `BIN_DIR` 覆盖。
 

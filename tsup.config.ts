@@ -7,7 +7,7 @@ export default defineConfig({
   platform: 'node',
   clean: true,
   // 依赖全部内联，安装后不需要 node_modules
-  noExternal: ['lz-string'],
+  noExternal: ['lz-string', 'fuse.js'],
   dts: false,
   sourcemap: false,
   banner: { js: '#!/usr/bin/env node' },

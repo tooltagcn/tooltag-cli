@@ -1,9 +1,8 @@
 import { parseArgs } from '../lib/args';
 import { catalog, searchTools } from '../lib/catalog';
 import { EXIT } from '../lib/errors';
-import { TOOLS_HELP } from '../lib/help';
 
-/** 中文字符按 2 列宽计算，保证终端表格对齐。 */
+/** CJK characters take two columns; keeps terminal tables aligned. */
 function displayWidth(text: string): number {
   let width = 0;
   for (const ch of text) {
@@ -19,11 +18,6 @@ function pad(text: string, width: number): string {
 
 export function toolsCommand(argv: string[]): number {
   const { positionals, flags } = parseArgs(argv);
-  if (flags.help) {
-    process.stdout.write(TOOLS_HELP);
-    return EXIT.OK;
-  }
-
   const query = positionals.join(' ');
   const results = searchTools(query);
 
@@ -33,12 +27,12 @@ export function toolsCommand(argv: string[]): number {
   }
 
   if (results.length === 0) {
-    process.stderr.write(`没有匹配「${query}」的工具。\n`);
+    process.stderr.write(`No tools match "${query}".\n`);
     return EXIT.USAGE;
   }
 
-  const slugWidth = Math.min(28, Math.max(...results.map((t) => displayWidth(t.slug))));
-  const titleWidth = Math.min(24, Math.max(...results.map((t) => displayWidth(t.title['zh-CN']))));
+  const slugWidth = Math.min(28, Math.max(...results.map((tool) => displayWidth(tool.slug))));
+  const titleWidth = Math.min(24, Math.max(...results.map((tool) => displayWidth(tool.title['zh-CN']))));
 
   for (const tool of results) {
     const title = tool.title['zh-CN'] || tool.title['en-US'];
@@ -46,6 +40,6 @@ export function toolsCommand(argv: string[]): number {
       `${pad(tool.slug, slugWidth)}  ${pad(title, titleWidth)}  ${tool.category}\n`
     );
   }
-  process.stderr.write(`\n共 ${results.length} / ${catalog.tools.length} 个工具。\n`);
+  process.stderr.write(`\n${results.length} of ${catalog.tools.length} tools.\n`);
   return EXIT.OK;
 }

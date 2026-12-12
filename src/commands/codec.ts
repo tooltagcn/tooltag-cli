@@ -7,7 +7,7 @@ async function readInput(positional: string | undefined): Promise<string> {
   if (positional === '-') return readStdin();
   if (positional !== undefined) return readSource(positional);
   if (stdinIsPiped()) return readStdin();
-  throw new CliError('没有输入。传入文件、- 或使用管道。', EXIT.USAGE);
+  throw new CliError('No input. Pass a file, "-", or pipe data in.', EXIT.USAGE);
 }
 
 const CODECS = {
@@ -22,29 +22,31 @@ const CODECS = {
 } as const;
 
 export async function codecCommand(kind: 'b64' | 'url', argv: string[]): Promise<number> {
-  const { positionals, flags } = parseArgs(argv);
+  const { positionals } = parseArgs(argv);
   const [mode, ...rest] = positionals;
-  if (flags.help || (mode !== 'enc' && mode !== 'dec')) {
-    process.stderr.write(`用法: tooltag ${kind} <enc|dec> [输入]\n`);
-    return flags.help ? EXIT.OK : EXIT.USAGE;
+
+  if (mode !== 'enc' && mode !== 'dec') {
+    throw new CliError(`Expected "enc" or "dec". Run "tooltag help ${kind}".`, EXIT.USAGE);
   }
+
   const input = await readInput(rest[0]);
   try {
     process.stdout.write(`${CODECS[kind][mode](input)}\n`);
     return EXIT.OK;
   } catch (err) {
-    throw new CliError(`${kind} ${mode} 失败: ${(err as Error).message}`, EXIT.USAGE);
+    throw new CliError(`${kind} ${mode} failed: ${(err as Error).message}`, EXIT.USAGE);
   }
 }
 
 export async function hashCommand(argv: string[]): Promise<number> {
-  const { positionals, flags } = parseArgs(argv);
+  const { positionals } = parseArgs(argv);
   const alg = positionals[0];
   const supported = ['md5', 'sha1', 'sha256', 'sha512'] as const;
-  if (flags.help || !alg || !(supported as readonly string[]).includes(alg)) {
-    process.stderr.write(`用法: tooltag hash <${supported.join('|')}> [输入]\n`);
-    return flags.help ? EXIT.OK : EXIT.USAGE;
+
+  if (!alg || !(supported as readonly string[]).includes(alg)) {
+    throw new CliError(`Supported algorithms: ${supported.join(', ')}. Run "tooltag help hash".`, EXIT.USAGE);
   }
+
   const input = await readInput(positionals[1]);
   const digest = crypto.createHash(alg).update(input, 'utf8').digest('hex');
   process.stdout.write(`${digest}\n`);
@@ -52,11 +54,7 @@ export async function hashCommand(argv: string[]): Promise<number> {
 }
 
 export async function tsCommand(argv: string[]): Promise<number> {
-  const { positionals, flags } = parseArgs(argv);
-  if (flags.help) {
-    process.stderr.write('用法: tooltag ts [时间戳|ISO8601]\n');
-    return EXIT.OK;
-  }
+  const { positionals } = parseArgs(argv);
   const raw = positionals[0];
 
   if (raw === undefined) {
@@ -73,12 +71,12 @@ export async function tsCommand(argv: string[]): Promise<number> {
   }
 
   const parsed = new Date(raw);
-  if (Number.isNaN(parsed.getTime())) throw new CliError(`无法解析时间: ${raw}`, EXIT.USAGE);
+  if (Number.isNaN(parsed.getTime())) throw new CliError(`Cannot parse time: ${raw}`, EXIT.USAGE);
   process.stdout.write(`unix: ${Math.floor(parsed.getTime() / 1000)}\nms:   ${parsed.getTime()}\n`);
   return EXIT.OK;
 }
 
-/** 逐行 LCS 差异，输出前缀与常见 diff 一致（`- `/`+ `/`  `）。 */
+/** 逐行 LCS 差异，前缀与常见 diff 一致（`  `/`- `/`+ `）。 */
 function lineDiff(a: string[], b: string[]): string[] {
   const m = a.length;
   const n = b.length;
@@ -110,14 +108,15 @@ function lineDiff(a: string[], b: string[]): string[] {
 }
 
 export async function diffCommand(argv: string[]): Promise<number> {
-  const { positionals, flags } = parseArgs(argv);
-  if (flags.help || positionals.length < 2) {
-    process.stderr.write('用法: tooltag diff <文件A> <文件B>\n');
-    return flags.help ? EXIT.OK : EXIT.USAGE;
-  }
+  const { positionals } = parseArgs(argv);
   const [fileA, fileB] = positionals;
-  const left = readFileOrFail(fileA!).split(/\r?\n/);
-  const right = readFileOrFail(fileB!).split(/\r?\n/);
+
+  if (!fileA || !fileB) {
+    throw new CliError('Need two files. Run "tooltag help diff".', EXIT.USAGE);
+  }
+
+  const left = readFileOrFail(fileA).split(/\r?\n/);
+  const right = readFileOrFail(fileB).split(/\r?\n/);
   process.stdout.write(`${lineDiff(left, right).join('\n')}\n`);
   return EXIT.OK;
 }

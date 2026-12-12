@@ -1,7 +1,6 @@
 import fs from 'node:fs';
 import { binaryNotice, isBinaryPath, looksBinary } from './binary';
 import { CliError } from './errors';
-
 export function stdinIsPiped(): boolean {
   return !process.stdin.isTTY;
 }
@@ -44,7 +43,7 @@ export async function readSourceResult(raw: string): Promise<SourceResult> {
       if (looksBinary(text)) return { binaryKind: 'binary' };
       return { text };
     }
-    throw new CliError(`不是文件: ${raw}`, 2);
+    throw new CliError(`Not a file: ${raw}`, 2);
   } catch (err) {
     if (err instanceof CliError) throw err;
     return { text: raw };
@@ -61,7 +60,7 @@ export function readFileOrFail(file: string): string {
   try {
     return fs.readFileSync(file, 'utf8');
   } catch {
-    throw new CliError(`无法读取文件: ${file}`, 2);
+    throw new CliError(`Cannot read file: ${file}`, 2);
   }
 }
 

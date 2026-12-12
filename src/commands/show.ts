@@ -2,65 +2,66 @@ import { parseArgs } from '../lib/args';
 import { openUrl } from '../lib/browser';
 import { findTool, suggestSlugs } from '../lib/catalog';
 import { CliError, EXIT } from '../lib/errors';
-import { SHOW_HELP } from '../lib/help';
 import { readSourceResult, readStdin, stdinIsPiped, type SourceResult } from '../lib/io';
 import { deliver } from '../lib/transport';
 
 const KNOWN_FLAGS = new Set(['file', 'help', 'print-url', 'open', 'force', 'browser']);
 
 /**
- * 需要两段输入的工具：slug → 工具状态里的两个字段名。
- * 载荷直接是对象，网页端的 apply / applyShareContent 都能接收。
+ * Tools that take two inputs: slug → the two state fields on the web tool.
+ * The payload is a plain object, which the page's apply / applyShareContent accepts.
  */
 const MULTI_INPUT: Record<string, [string, string]> = {
   diff: ['leftContent', 'rightContent'],
   'json-diff': ['leftText', 'rightText'],
 };
 
-/** 工具既可以是 slug，也可以是完整 URL 或 /tools/<slug> 路径。 */
+/** Accepts a slug, /tools/<slug>, or a full URL. */
 function resolveSlug(target: string): string {
   const value = target.trim();
   if (/^https?:\/\//i.test(value)) {
     const match = new URL(value).pathname.match(/\/tools\/([^/]+)/);
-    if (!match) throw new CliError(`URL 里没有 /tools/<工具> 段: ${value}`, EXIT.USAGE);
+    if (!match) throw new CliError(`URL has no /tools/<tool> segment: ${value}`, EXIT.USAGE);
     return decodeURIComponent(match[1]!);
   }
   if (value.startsWith('/tools/')) return value.slice('/tools/'.length).replace(/\/+$/, '');
   return value.replace(/^\/+/, '');
 }
 
-/** 二进制文件无法通过文本通道传输：提示用户到页面里手动上传。 */
+/** Binary input cannot travel through the text channel: tell the user to upload it. */
 function warnBinary(kind: string): void {
-  const label = kind === 'binary' ? '该文件看起来是二进制' : `该文件是二进制（.${kind}）`;
+  const label = kind === 'binary' ? 'This file looks binary' : `This file is binary (.${kind})`;
   process.stderr.write(
-    `${label}，tooltag 只能传文本内容。\n` +
-      '已打开工具页面，请在该页面里手动上传文件；表格类文件也可以先另存为 CSV。\n'
+    `${label}; tooltag can only transfer text.\n` +
+      'The tool page has been opened — please upload the file there. Spreadsheets can also be saved as CSV first.\n'
   );
 }
 
-/** 输入来源：显式路径 → stdin（管道）→ 无输入。二进制不抛错，交给调用方降级。 */
 async function resolveForShow(source: string | undefined): Promise<SourceResult> {
   if (source !== undefined) return readSourceResult(source);
   if (stdinIsPiped()) return { text: await readStdin() };
   return {};
 }
 
+function baseUrl(): string {
+  return (process.env.TOOLTAG_BASE_URL || 'https://tooltag.cn').replace(/\/+$/, '');
+}
+
 export async function showCommand(argv: string[]): Promise<number> {
   const { positionals, flags } = parseArgs(argv);
-  if (flags.help) {
-    process.stdout.write(SHOW_HELP);
-    return EXIT.OK;
-  }
 
   const target = positionals[0];
-  if (!target) throw new CliError('缺少工具名。用法: tooltag show <工具|URL>', EXIT.USAGE);
+  if (!target) throw new CliError('Missing tool name. Run "tooltag help show".', EXIT.USAGE);
 
   const slug = resolveSlug(target);
   const tool = findTool(slug);
   if (!tool && flags.force !== true) {
     const suggestions = suggestSlugs(slug);
-    const hint = suggestions.length ? `\n你是不是想找: ${suggestions.join(', ')}` : '';
-    throw new CliError(`未知工具: ${slug}${hint}\n用 tooltag tools 查看全部工具，或加 --force 直接按路径打开。`, EXIT.USAGE);
+    const hint = suggestions.length ? `\nDid you mean: ${suggestions.join(', ')}` : '';
+    throw new CliError(
+      `Unknown tool: ${slug}${hint}\nRun "tooltag tools" to list web tools, or add --force to open the path as-is.`,
+      EXIT.USAGE
+    );
   }
 
   let input: unknown;
@@ -70,8 +71,8 @@ export async function showCommand(argv: string[]): Promise<number> {
     const sources = positionals.slice(1, 3);
     if (sources.length !== 2) {
       throw new CliError(
-        `tooltag show ${slug} 需要两个输入源（文件、字面量或 -）。\n` +
-          `例: tooltag show ${slug} a.txt b.txt`,
+        `tooltag show ${slug} needs two inputs (file, literal, or -).\n` +
+          `Example: tooltag show ${slug} a.txt b.txt`,
         EXIT.USAGE
       );
     }
@@ -95,7 +96,7 @@ export async function showCommand(argv: string[]): Promise<number> {
     }
   }
 
-  // 键盘输入为空（或脚本里 stdin 是空管道）时，等同于「只打开页面」
+  // Empty stdin (or an empty pipe in scripts) means "just open the page".
   if (typeof input === 'string' && input.trim() === '') input = undefined;
 
   const options: Record<string, unknown> = {};
@@ -106,24 +107,25 @@ export async function showCommand(argv: string[]): Promise<number> {
     const names = Object.keys(options)
       .map((key) => `--${key}`)
       .join(', ');
-    process.stderr.write(`以下参数作为工具选项一并传递: ${names}\n`);
+    process.stderr.write(`Passing through as tool options: ${names}\n`);
   }
 
   const toolPath = tool?.path ?? `/tools/${slug}`;
   let url: string;
 
   if (input === undefined && Object.keys(options).length === 0) {
-    url = `${(process.env.TOOLTAG_BASE_URL || 'https://tooltag.cn').replace(/\/+$/, '')}${toolPath}`;
+    url = `${baseUrl()}${toolPath}`;
   } else {
     const delivery = deliver(toolPath, input, options);
     if (delivery.mode === 'file') {
       process.stderr.write(
-        `内容过大（压缩后 ${delivery.length} 字符 > 8000），已写入暂存文件：\n  ${delivery.file}\n` +
-          `页面打开后按提示选择该文件。文件 2 小时后自动清理。\n`
+        `Payload too large for a URL (${delivery.length} chars after compression > 8000). Written to a local staging file:\n` +
+          `  ${delivery.file}\n` +
+          'Pick that file in the page when prompted. Staging files are cleaned up after 2 hours.\n'
       );
     } else if (delivery.length > 1800) {
       process.stderr.write(
-        `提示：压缩后 ${delivery.length} 字符，超过 1800 的舒适上限，链接可能无法在部分浏览器或聊天工具中正常打开。\n`
+        `Note: compressed payload is ${delivery.length} chars, above the 1800 comfort limit; some browsers or chat apps may truncate the link.\n`
       );
     }
     url = delivery.url;

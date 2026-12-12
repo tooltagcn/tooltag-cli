@@ -1,0 +1,250 @@
+{
+  "meta": {
+    "title": "tooltag — everyday CLI tools: process JSON and text locally, or hand local data to ToolTag for visualization",
+    "usage": "Usage: tooltag <command> [options]",
+    "quickStart": ["tooltag help", "tooltag help show"],
+    "hint": "Run tooltag help <command> for details; tooltag help --all prints every command page.",
+    "noResults": "No help content matches \"{q}\". Try tooltag help --all.",
+    "searchHeader": "Help matches for \"{q}\"",
+    "section": {
+      "commands": "Commands",
+      "usage": "Usage",
+      "args": "Arguments",
+      "flags": "Options",
+      "examples": "Examples",
+      "notes": "Notes",
+      "subcommands": "Subcommands",
+      "env": "Environment",
+      "exit": "Exit codes",
+      "language": "Language"
+    }
+  },
+  "categories": {
+    "local": "Local tools",
+    "visual": "Visualization (data stays on this machine)",
+    "meta": "Meta"
+  },
+  "exitCodes": {
+    "0": "Success",
+    "1": "Usage error (unknown command, unknown tool, invalid JSON)",
+    "2": "Input could not reach the page (unreadable file, staging write failed, binary input)",
+    "3": "Failed to open the browser"
+  },
+  "env": {
+    "TOOLTAG_BASE_URL": "Override the site origin (default https://tooltag.cn); development verification only",
+    "BROWSER": "Browser executable to use",
+    "TOOLTAG_LANG": "Help language: zh or en; defaults to the system locale"
+  },
+  "cmd": {
+    "help": {
+      "summary": "Show help and search commands",
+      "usage": "tooltag help [command] [--all] [--json] [--lang zh|en]",
+      "args": [
+        { "name": "command", "desc": "Command name or search term; omit for the overview" }
+      ],
+      "flags": [
+        { "name": "--all", "desc": "Print every command page" },
+        { "name": "--json", "desc": "Emit structured data for scripts and AI" },
+        { "name": "--lang zh|en", "desc": "Override the system language" }
+      ],
+      "notes": [
+        "Unknown input falls back to a keyword search.",
+        "Help follows the system locale and falls back to English."
+      ],
+      "keywords": ["help", "search", "usage", "docs", "commands"],
+      "examples": [
+        "tooltag help",
+        "tooltag help show",
+        "tooltag help --all",
+        "tooltag help compare"
+      ]
+    },
+    "show": {
+      "summary": "Open a ToolTag web tool with local data",
+      "usage": "tooltag show <tool|url> [input] [options]",
+      "args": [
+        { "name": "tool", "desc": "Tool slug or full address: json, /tools/json, https://tooltag.cn/tools/json" },
+        { "name": "input", "desc": "File path, literal text, or - for stdin; omit to read a pipe" }
+      ],
+      "flags": [
+        { "name": "--file <path>", "desc": "Read from a file explicitly" },
+        { "name": "--print-url", "desc": "Print the final URL to stdout" },
+        { "name": "--no-open", "desc": "Build the URL without opening a browser" },
+        { "name": "--force", "desc": "Skip slug validation and open the path as-is" },
+        { "name": "--browser <name>", "desc": "Browser to use; same as the BROWSER variable" },
+        { "name": "--<anything>", "desc": "Passed through as tool options and reported on stderr" }
+      ],
+      "notes": [
+        "Nothing leaves the machine: small payloads travel in the URL fragment, larger ones go to a local staging file cleaned up after 2 hours.",
+        "Two-input tools (diff, json-diff) take two sources after the tool name; - means stdin.",
+        "Binary files (xlsx, pdf, images) are rejected with a hint to upload them in the page."
+      ],
+      "keywords": ["open", "visualize", "browser", "web", "show", "upload"],
+      "examples": [
+        "tooltag show json test/data/test_json.json",
+        "cat test/data/test_json.json | tooltag show json",
+        "tooltag show diff test/data/diff_before.json test/data/diff_after.json",
+        "tooltag show line-chart test/data/chart_series.csv"
+      ]
+    },
+    "tools": {
+      "summary": "List or search web tools",
+      "usage": "tooltag tools [keyword] [--json]",
+      "args": [
+        { "name": "keyword", "desc": "Substring match on slug, titles and keywords; omit to list all" }
+      ],
+      "flags": [
+        { "name": "--json", "desc": "Emit the full catalog as JSON" }
+      ],
+      "notes": ["Searches the web tool catalog only; use tooltag help for command help."],
+      "keywords": ["tools", "list", "catalog", "search", "web"],
+      "examples": [
+        "tooltag tools",
+        "tooltag tools regex",
+        "tooltag tools json --json"
+      ]
+    },
+    "json": {
+      "summary": "Format, minify and validate JSON",
+      "usage": "tooltag json <fmt|min|validate> [input] [--indent 2|4|8]",
+      "args": [
+        { "name": "input", "desc": "File path, literal text, or - for stdin; omit to read a pipe" }
+      ],
+      "flags": [
+        { "name": "--indent 2|4|8", "desc": "Indentation width, default 2" }
+      ],
+      "notes": ["Invalid JSON exits with code 1, so it can gate a script."],
+      "keywords": ["json", "format", "minify", "validate", "pretty"],
+      "examples": [
+        "tooltag json fmt test/data/test_json.json --indent 4",
+        "cat test/data/test_json.json | tooltag json min",
+        "tooltag json validate test/data/test_json.json"
+      ]
+    },
+    "diff": {
+      "summary": "Compare two text files line by line",
+      "usage": "tooltag diff <fileA> <fileB>",
+      "args": [
+        { "name": "fileA", "desc": "Left-hand file" },
+        { "name": "fileB", "desc": "Right-hand file" }
+      ],
+      "flags": [],
+      "notes": [
+        "Prefixes match common diff output: blank for unchanged, - only in A, + only in B.",
+        "Takes two files; write piped content to disk first if you need to compare it."
+      ],
+      "keywords": ["diff", "compare", "difference", "changes"],
+      "examples": [
+        "tooltag diff test/data/diff_before.json test/data/diff_after.json",
+        "tooltag diff test/data/diff_before.json test/data/diff_after.json | grep '^+'"
+      ]
+    },
+    "b64": {
+      "summary": "Base64 encode and decode",
+      "usage": "tooltag b64 <enc|dec> [input]",
+      "args": [
+        { "name": "input", "desc": "File path, literal text, or - for stdin; omit to read a pipe" }
+      ],
+      "flags": [],
+      "notes": [],
+      "keywords": ["base64", "encode", "decode", "b64"],
+      "examples": [
+        "tooltag b64 enc \"hello\"",
+        "tooltag b64 dec \"aGVsbG8=\"",
+        "printf 'hello' | tooltag b64 enc",
+        "printf 'aGVsbG8=' | tooltag b64 dec"
+      ]
+    },
+    "url": {
+      "summary": "URL percent-encode and decode",
+      "usage": "tooltag url <enc|dec> [input]",
+      "args": [
+        { "name": "input", "desc": "File path, literal text, or - for stdin; omit to read a pipe" }
+      ],
+      "flags": [],
+      "notes": [],
+      "keywords": ["url", "encode", "decode", "percent", "escape"],
+      "examples": [
+        "tooltag url enc \"a=1&b=hello world\"",
+        "tooltag url dec \"a%3D1%26b%3Dhello%20world\"",
+        "printf 'a=1&b=hello world' | tooltag url enc"
+      ]
+    },
+    "hash": {
+      "summary": "Compute MD5 and SHA digests",
+      "usage": "tooltag hash <md5|sha1|sha256|sha512> [input]",
+      "args": [
+        { "name": "input", "desc": "File path, literal text, or - for stdin; omit to read a pipe" }
+      ],
+      "flags": [],
+      "notes": ["Outputs lowercase hex."],
+      "keywords": ["hash", "digest", "md5", "sha", "checksum"],
+      "examples": [
+        "tooltag hash sha256 test/data/test_json.json",
+        "printf 'hello' | tooltag hash md5",
+        "tooltag hash md5 \"hello\""
+      ]
+    },
+    "ts": {
+      "summary": "Convert between Unix timestamps and ISO-8601",
+      "usage": "tooltag ts [timestamp|ISO8601]",
+      "args": [
+        { "name": "timestamp", "desc": "Seconds or milliseconds (auto-detected), or an ISO-8601 string" }
+      ],
+      "flags": [],
+      "notes": ["Without arguments prints the current time as unix seconds, milliseconds and ISO."],
+      "keywords": ["timestamp", "unix", "iso", "time", "date", "convert"],
+      "examples": [
+        "tooltag ts",
+        "tooltag ts 1765500000",
+        "tooltag ts 2025-12-12T00:40:00.000Z"
+      ]
+    }
+  },
+  "sub": {
+    "json.fmt": {
+      "summary": "Format JSON",
+      "usage": "tooltag json fmt [input] [--indent 2|4|8]",
+      "args": [
+        { "name": "input", "desc": "File path, literal text, or - for stdin; omit to read a pipe" }
+      ],
+      "flags": [
+        { "name": "--indent 2|4|8", "desc": "Indentation width, default 2" }
+      ],
+      "notes": [],
+      "keywords": ["format", "pretty", "indent", "json"],
+      "examples": [
+        "tooltag json fmt test/data/test_json.json",
+        "tooltag json fmt test/data/test_json.json --indent 4"
+      ]
+    },
+    "json.min": {
+      "summary": "Minify JSON to a single line",
+      "usage": "tooltag json min [input]",
+      "args": [
+        { "name": "input", "desc": "File path, literal text, or - for stdin; omit to read a pipe" }
+      ],
+      "flags": [],
+      "notes": [],
+      "keywords": ["minify", "compact", "json"],
+      "examples": [
+        "tooltag json min test/data/test_json.json",
+        "cat test/data/test_json.json | tooltag json min"
+      ]
+    },
+    "json.validate": {
+      "summary": "Validate JSON and report its type",
+      "usage": "tooltag json validate [input]",
+      "args": [
+        { "name": "input", "desc": "File path, literal text, or - for stdin; omit to read a pipe" }
+      ],
+      "flags": [],
+      "notes": ["Invalid JSON exits with code 1."],
+      "keywords": ["validate", "check", "json"],
+      "examples": [
+        "tooltag json validate test/data/test_json.json",
+        "echo '{\"a\":1}' | tooltag json validate"
+      ]
+    }
+  }
+}

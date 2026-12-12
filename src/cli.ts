@@ -1,52 +1,36 @@
 import pkg from '../package.json';
-import { codecCommand, diffCommand, hashCommand, tsCommand } from './commands/codec';
-import { jsonCommand } from './commands/json';
-import { showCommand } from './commands/show';
-import { toolsCommand } from './commands/tools';
+import { helpCommand } from './commands/help';
+import { handlers } from './commands/handlers';
 import { CliError, EXIT } from './lib/errors';
-import { HELP, JSON_HELP, SHOW_HELP, TOOLS_HELP } from './lib/help';
 import { sweepStaging } from './lib/staging';
 
 async function dispatch(argv: string[]): Promise<number> {
   const [command, ...rest] = argv;
 
-  if (command === undefined || command === 'help') {
-    if (command === 'help' && rest[0]) {
-      const page = rest[0];
-      if (page === 'show') process.stdout.write(SHOW_HELP);
-      else if (page === 'tools') process.stdout.write(TOOLS_HELP);
-      else if (page === 'json') process.stdout.write(JSON_HELP);
-      else throw new CliError(`没有「${page}」的帮助。`, EXIT.USAGE);
-      return EXIT.OK;
-    }
-    process.stdout.write(HELP);
-    return EXIT.OK;
-  }
+  if (!command) return helpCommand([]);
 
   if (command === '--version' || command === '-v' || command === 'version') {
     process.stdout.write(`${pkg.version}\n`);
     return EXIT.OK;
   }
 
-  switch (command) {
-    case 'show':
-      return showCommand(rest);
-    case 'tools':
-      return toolsCommand(rest);
-    case 'json':
-      return jsonCommand(rest);
-    case 'b64':
-    case 'url':
-      return codecCommand(command, rest);
-    case 'hash':
-      return hashCommand(rest);
-    case 'ts':
-      return tsCommand(rest);
-    case 'diff':
-      return diffCommand(rest);
-    default:
-      throw new CliError(`未知命令: ${command}\n运行 tooltag help 查看用法。`, EXIT.USAGE);
+  if (command === '--help' || command === '-h') return helpCommand([]);
+
+  const handler = handlers[command];
+  if (!handler) {
+    throw new CliError(
+      `Unknown command: ${command}\nRun "tooltag help" to see available commands.`,
+      EXIT.USAGE
+    );
   }
+
+  // 任意层级都支持 --help / -h：tooltag json fmt --help → json fmt 的帮助页
+  if (rest.includes('--help') || rest.includes('-h')) {
+    const positionals = rest.filter((arg) => !arg.startsWith('-'));
+    return helpCommand([command, ...positionals].slice(0, 2));
+  }
+
+  return handler(rest);
 }
 
 async function main(): Promise<void> {
@@ -59,7 +43,7 @@ async function main(): Promise<void> {
       process.exitCode = err.exitCode;
       return;
     }
-    process.stderr.write(`意外错误: ${(err as Error).stack || String(err)}\n`);
+    process.stderr.write(`Unexpected error: ${(err as Error).stack || String(err)}\n`);
     process.exitCode = EXIT.USAGE;
   }
 }

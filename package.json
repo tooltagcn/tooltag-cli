@@ -22,9 +22,12 @@
     "dev": "tsx src/cli.ts",
     "typecheck": "tsc --noEmit",
     "gen:catalog": "node scripts/gen-catalog.mjs",
-    "prepublishOnly": "npm run build"
+    "prepublishOnly": "npm run build",
+    "test": "npm run typecheck && tsx scripts/check-help.ts",
+    "check:help": "tsx scripts/check-help.ts"
   },
   "dependencies": {
+    "fuse.js": "^7.1.0",
     "lz-string": "^1.5.0"
   },
   "devDependencies": {
