@@ -11,7 +11,8 @@ export const WARN_LIMIT = 8000;
 /** 与 fe 共享的信封格式；fe 无 `__tt` 时按旧格式处理，历史链接不破。 */
 export interface Envelope {
   __tt: 1;
-  input?: string;
+  /** 单输入工具是文本，双输入工具是字段映射对象 */
+  input?: unknown;
   options?: Record<string, unknown>;
 }
 
@@ -43,7 +44,7 @@ export function encodePayload(value: unknown): string {
  */
 export function deliver(
   toolPath: string,
-  content: string | undefined,
+  content: unknown,
   options: Record<string, unknown> = {}
 ): Delivery {
   const hasOptions = Object.keys(options).length > 0;

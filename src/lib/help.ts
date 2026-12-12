@@ -46,6 +46,10 @@ export const SHOW_HELP = `用法: tooltag show <工具|URL> [输入] [options]
   5. 无位置参数 + 管道  读取 stdin
   6. 无位置参数 + 终端  打开空页面
 
+双输入工具（diff / json-diff）在 slug 后写两个来源:
+  tooltag show diff a.txt b.txt
+  cat b.txt | tooltag show diff a.txt -
+
 options:
   --file <路径>   强制从文件读取
   --print-url     把最终 URL 打到 stdout（默认不输出）

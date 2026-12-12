@@ -242,8 +242,14 @@ $ tooltag show json test/data/test_json.json
 # 折线图：CSV 直接送进页面
 $ tooltag show line-chart test/data/chart_series.csv
 
-# 文本对比：打开空白页，粘贴两段文本
-$ tooltag show diff
+# 文本对比：两个文件一起送进页面
+$ tooltag show diff test/data/diff_before.json test/data/diff_after.json
+
+# JSON 结构化对比
+$ tooltag show json-diff test/data/diff_before.json test/data/diff_after.json
+
+# 一个来源可以是 stdin
+$ cat test/data/diff_after.json | tooltag show diff test/data/diff_before.json -
 
 # 管道
 $ cat test/data/test_json.json | tooltag show json
@@ -256,6 +262,8 @@ $ tooltag show diff
 ```
 
 `show` 只传文本内容。表格类工具（折线图、数据分析等）接收 CSV / TSV 文本，列名由首行自动识别。
+
+**需要两个输入的工具**（`diff`、`json-diff`）在 slug 后写两个来源，`-` 表示 stdin；只给一个会直接报用法错误：
 
 **二进制文件会被拦下并提示**：`.xlsx`、`.pdf`、图片等无法通过文本通道传输，CLI 不会发送垃圾数据，而是提示你在页面里手动上传：
 
@@ -342,7 +350,7 @@ $ tooltag tools json --json
 | 文件 | 用途 |
 |---|---|
 | `test_json.json` | 通用 JSON 样本：嵌套、数组、Unicode、转义、null、超大整数 |
-| `diff_before.json` / `diff_after.json` | 一组相近的部署配置，用于演示 `diff` 的可读输出 |
+| `diff_before.json` / `diff_after.json` | 一组相近的部署配置，用于演示 `diff`、`show diff`、`show json-diff` |
 | `chart_series.csv` | 六个月的下单量与营收，用于演示 `show line-chart` |
 
 ```bash

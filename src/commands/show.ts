@@ -8,6 +8,15 @@ import { deliver } from '../lib/transport';
 
 const KNOWN_FLAGS = new Set(['file', 'help', 'print-url', 'open', 'force', 'browser']);
 
+/**
+ * 需要两段输入的工具：slug → 工具状态里的两个字段名。
+ * 载荷直接是对象，网页端的 apply / applyShareContent 都能接收。
+ */
+const MULTI_INPUT: Record<string, [string, string]> = {
+  diff: ['leftContent', 'rightContent'],
+  'json-diff': ['leftText', 'rightText'],
+};
+
 /** 工具既可以是 slug，也可以是完整 URL 或 /tools/<slug> 路径。 */
 function resolveSlug(target: string): string {
   const value = target.trim();
@@ -54,18 +63,40 @@ export async function showCommand(argv: string[]): Promise<number> {
     throw new CliError(`未知工具: ${slug}${hint}\n用 tooltag tools 查看全部工具，或加 --force 直接按路径打开。`, EXIT.USAGE);
   }
 
-  let input: string | undefined;
-  const source = typeof flags.file === 'string' ? flags.file : positionals[1];
-  const resolved = await resolveForShow(source);
+  let input: unknown;
+  const multiFields = MULTI_INPUT[slug];
 
-  if (resolved.binaryKind) {
-    warnBinary(resolved.binaryKind);
+  if (multiFields) {
+    const sources = positionals.slice(1, 3);
+    if (sources.length !== 2) {
+      throw new CliError(
+        `tooltag show ${slug} 需要两个输入源（文件、字面量或 -）。\n` +
+          `例: tooltag show ${slug} a.txt b.txt`,
+        EXIT.USAGE
+      );
+    }
+    const [left, right] = await Promise.all([
+      readSourceResult(sources[0]!),
+      readSourceResult(sources[1]!),
+    ]);
+    const binary = left.binaryKind || right.binaryKind;
+    if (binary) {
+      warnBinary(binary);
+    } else {
+      input = { [multiFields[0]]: left.text ?? '', [multiFields[1]]: right.text ?? '' };
+    }
   } else {
-    input = resolved.text;
+    const source = typeof flags.file === 'string' ? flags.file : positionals[1];
+    const resolved = await resolveForShow(source);
+    if (resolved.binaryKind) {
+      warnBinary(resolved.binaryKind);
+    } else {
+      input = resolved.text;
+    }
   }
 
   // 键盘输入为空（或脚本里 stdin 是空管道）时，等同于「只打开页面」
-  if (input !== undefined && input.trim() === '') input = undefined;
+  if (typeof input === 'string' && input.trim() === '') input = undefined;
 
   const options: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(flags)) {
