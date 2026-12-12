@@ -1,7 +1,7 @@
 {
   "name": "@tooltag/cli",
   "version": "0.1.0",
-  "description": "ToolTag CLI — open ToolTag web tools with local data, plus a few local text utilities",
+  "description": "常用命令行工具集：JSON 格式化、文件对比、编码 / 摘要 / 时间戳转换，并可把本地数据交给 ToolTag 可视化打开（不上传）",
   "license": "MIT",
   "type": "module",
   "bin": {

@@ -1,31 +1,35 @@
-export const HELP = `tooltag — 用本地数据打开 ToolTag 在线工具
+export const HELP = `tooltag — 常用命令行工具：本地处理 JSON / 文本，或把数据交给 ToolTag 可视化打开
 
 用法:
   tooltag <command> [options]
 
-网页工具:
-  show <工具|URL> [输入]     用本地数据打开工具页面
-  tools [关键词]             列出 / 搜索工具
+先看:
+  tooltag help               命令总览
+  tooltag help <command>     单个命令的用法
 
 本地工具（支持管道）:
   json fmt|min|validate      格式化 / 压缩 / 校验 JSON
+  diff <文件A> <文件B>       逐行差异
   b64 enc|dec                Base64 编解码
   url enc|dec                URL 百分号编解码
   hash <md5|sha1|sha256|sha512>
   ts [时间戳]                Unix 时间戳 ↔ ISO-8601
-  diff <文件A> <文件B>       逐行差异
+
+可视化（数据留在本机，不上传远端）:
+  show <工具|URL> [输入]     用本地数据打开 ToolTag 工具页面
+  tools [关键词]             列出 / 搜索工具
 
 其它:
-  help [command]             显示帮助
   --version                  显示版本
 
 示例:
+  tooltag json fmt ./data.json --indent 4
+  cat a.json | tooltag json min
+  tooltag diff a.json b.json
   tooltag show json ./data.json
   cat data.json | tooltag show json
   tooltag show json '{"a":1}'
-  tooltag show diff
-  cat a.json | tooltag json fmt --indent 4
-  tooltag tools 时间
+  tooltag tools 正则
 
 环境变量:
   TOOLTAG_BASE_URL  覆盖站点 origin（默认 https://tooltag.cn，仅用于开发验证）
