@@ -134,7 +134,20 @@ export async function showCommand(argv: string[]): Promise<number> {
   if (typeof flags.browser === 'string') process.env.BROWSER = flags.browser;
 
   if (flags['print-url'] === true) process.stdout.write(`${url}\n`);
-  if (flags.open !== false) openUrl(url);
+  if (flags.open !== false) {
+    try {
+      openUrl(url);
+    } catch (error) {
+      // Sandboxed / headless environments cannot launch the GUI browser, but the
+      // payload is still delivered through the URL: always surface it on stdout.
+      if (flags['print-url'] !== true) process.stdout.write(`${url}\n`);
+      const message = error instanceof CliError ? error.message : String(error);
+      throw new CliError(
+        `${message}\nOpen the URL printed on stdout manually, or re-run with --no-open --print-url.`,
+        EXIT.BROWSER
+      );
+    }
+  }
 
   return EXIT.OK;
 }

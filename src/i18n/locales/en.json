@@ -77,7 +77,8 @@
       "notes": [
         "Nothing leaves the machine: small payloads travel in the URL fragment, larger ones go to a local staging file cleaned up after 2 hours.",
         "Two-input tools (diff, json-diff) take two sources after the tool name; - means stdin.",
-        "Binary files (xlsx, pdf, images) are rejected with a hint to upload them in the page."
+        "Binary files (xlsx, pdf, images) are rejected with a hint to upload them in the page.",
+        "If the browser fails to open (exit 3), the URL is still printed to stdout so it can be handed to the user."
       ],
       "keywords": ["open", "visualize", "browser", "web", "show", "upload"],
       "examples": [
