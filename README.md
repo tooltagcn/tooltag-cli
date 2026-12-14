@@ -410,6 +410,9 @@ make                      # 列出所有目标
 make run ARGS="json fmt test/data/test_json.json"    # 源码直跑，等同 tooltag
 make test                 # 类型检查 + 帮助系统一致性检查
 make build                # 类型检查 + 编译 + 部署到 ~/.local/bin/tooltag
+make tag                  # 递增 patch 版本 -> 提交 -> 打 tag -> 推送（触发发布）
+make tag BUMP=minor       # 递增 minor 版本（也支持 major）
+make tag VERSION=0.2.0    # 指定版本号
 make clean
 ```
 
@@ -426,6 +429,8 @@ make catalog              # 等价于 npm run gen:catalog -- --fe ../tooltag-fe
 ## 发布
 
 打 tag 触发 `.github/workflows/release.yml`：构建 → `npm pack` → 生成 `SHASUMS256.txt` → 附到 GitHub Release。安装脚本只从 Release 下载，不依赖 npm 仓库。
+
+日常发布直接运行 `make tag`（要求工作区干净）：读取最新 `v*` tag → 按 `BUMP`（默认 `patch`）递增或使用 `VERSION=x.y.z` → 同步 `package.json` 与 `package-lock.json` → 提交 `chore(release): vX.Y.Z` → 打附注 tag → 推送 `main` 与 tag。
 
 ## 许可
 
