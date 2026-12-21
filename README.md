@@ -3,7 +3,7 @@
 常用命令行工具集：在终端里做 JSON 格式化、文件对比、编码 / 摘要 / 时间戳转换；
 需要图形界面看结果时，用 `tooltag show` 把**本机**数据交给 ToolTag 网页工具打开。
 
-**数据不出本机**：`show` 不经过任何服务端，`tooltag.cn` 只负责渲染页面。
+**数据不出本机**：`show` 不经过任何服务端，`tooltag.cn` 只负责渲染页面；CLI 只会匿名拉取工具清单元数据（`--offline` 可关闭），不会上传用户内容。
 
 ## 安装
 
@@ -275,6 +275,9 @@ $ tooltag show diff test/data/diff_before.json test/data/diff_after.json
 # JSON 结构化对比
 $ tooltag show json-diff test/data/diff_before.json test/data/diff_after.json
 
+# HTTP 请求：传入 URL 或 curl 命令（由页面解析后填入请求）
+$ tooltag show http-client test/data/http_request.curl
+
 # 一个来源可以是 stdin
 $ cat test/data/diff_after.json | tooltag show diff test/data/diff_before.json -
 
@@ -288,9 +291,9 @@ $ tooltag show json '{"a":1}'
 $ tooltag show diff
 ```
 
-`show` 只传文本内容。表格类工具（折线图、数据分析等）接收 CSV / TSV 文本，列名由首行自动识别。
+`show` 只传文本内容：单输入工具传字符串，多字段工具按工具清单（`tool-manifest.json`）声明的字段映射为对象。表格类工具（折线图、数据分析等）接收 CSV / TSV 文本，列名由首行自动识别。
 
-**需要两个输入的工具**（`diff`、`json-diff`）在 slug 后写两个来源，`-` 表示 stdin；只给一个会直接报用法错误：
+**输入协议由工具清单声明**：例如 `diff`、`json-diff` 声明为两个字段（`leftContent/rightContent`、`leftText/rightText`），在 slug 后写两个来源，`-` 表示 stdin；只给一个会直接报用法错误：
 
 **二进制文件会被拦下并提示**：`.xlsx`、`.pdf`、图片等无法通过文本通道传输，CLI 不会发送垃圾数据，而是提示你在页面里手动上传：
 
@@ -310,6 +313,8 @@ $ tooltag show json report.xlsx
 | `--no-open` | 只组装 URL，不打开浏览器 |
 | `--force` | 跳过工具 slug 校验，直接按路径打开 |
 | `--browser <名>` | 指定浏览器，等价于 `BROWSER` 环境变量 |
+| `--refresh` | 忽略缓存 TTL，强制从远端刷新工具清单 |
+| `--offline` | 不访问网络，仅使用本地缓存或内置目录 |
 | 其它 `--flag` | 作为工具选项一并传递，会在 stderr 提示 |
 
 ---
@@ -336,6 +341,14 @@ $ tooltag tools json --json
   }
 ]
 ```
+
+`tooltag tools` 也支持 `--refresh`（强制刷新远端清单）与 `--offline`（禁用联网）。工具目录按以下优先级加载：
+
+1. 远端 `tool-manifest.json`（默认 `https://tooltag.cn/tool-manifest.json`，带 ETag / 24h TTL / 2.5s 超时 / 严格校验）
+2. 本地缓存（默认 `~/.cache/tooltag/manifest-<hash>.json`，允许使用过期缓存）
+3. 随 CLI 发布的内置 `catalog.json`
+
+远端只返回工具元数据，不包含任何用户数据；清单缺失或格式非法时自动回退。
 
 ---
 
@@ -379,6 +392,7 @@ $ tooltag tools json --json
 | `test_json.json` | 通用 JSON 样本：嵌套、数组、Unicode、转义、null、超大整数 |
 | `diff_before.json` / `diff_after.json` | 一组相近的部署配置，用于演示 `diff`、`show diff`、`show json-diff` |
 | `chart_series.csv` | 六个月的下单量与营收，用于演示 `show line-chart` |
+| `http_request.curl` | 一个示例 curl 命令，用于演示 `show http-client` |
 
 ```bash
 tooltag json validate test/data/test_json.json
@@ -402,6 +416,9 @@ tooltag show json test/data/test_json.json
 | `TOOLTAG_BASE_URL` | 覆盖站点 origin，默认 `https://tooltag.cn`。仅用于开发时验证前端改动 |
 | `BROWSER` | 指定浏览器可执行文件 |
 | `TOOLTAG_LANG` | 帮助语言：`zh` 或 `en`，默认跟随系统 |
+| `TOOLTAG_OFFLINE` | 设为 `1` 时禁用远端工具清单请求，只用本地缓存 / 内置目录 |
+| `TOOLTAG_MANIFEST_URL` | 覆盖远端工具清单地址（默认 `${TOOLTAG_BASE_URL}/tool-manifest.json`） |
+| `TOOLTAG_CACHE_DIR` | 覆盖工具清单本地缓存目录（默认 `~/.cache/tooltag`） |
 
 ## 开发
 
@@ -420,11 +437,13 @@ make clean
 
 `make build` 的部署布局与 `install.sh` 一致（`~/.local/share/tooltag/<version>` + `current` 软链 + `~/.local/bin/tooltag`），可用 `DEPLOY_HOME` / `BIN_DIR` 覆盖。
 
-工具目录 `catalog.json` 由 `scripts/gen-catalog.mjs` 从 `tooltag-fe` 生成并提交，运行时零网络、零跨仓库依赖：
+工具目录的唯一事实来源是 `tooltag-fe/public/tool-manifest.json`（由 `tooltag-fe` 的 `npm run manifest` 生成，随前端部署）。`catalog.json` 是打进 CLI 的内置兜底快照，由 `scripts/gen-catalog.mjs` 从该 manifest 生成并提交：
 
 ```bash
 make catalog              # 等价于 npm run gen:catalog -- --fe ../tooltag-fe
 ```
+
+运行时 `tools` / `show` 会优先加载远端 manifest 并写入本地缓存，失败时回退缓存与内置 `catalog.json`，因此 `tooltag-fe` 新增工具后无需等待 CLI 发版即可被发现；离线或 `--offline` 时仍可正常工作。
 
 ## 发布
 

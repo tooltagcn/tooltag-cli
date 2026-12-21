@@ -5,6 +5,18 @@ export interface ParsedArgs {
   flags: Record<string, FlagValue>;
 }
 
+/** 已知的布尔开关：不会吞掉后面的位置参数（如 --offline http-client）。 */
+const BOOLEAN_FLAGS = new Set([
+  'help',
+  'version',
+  'all',
+  'json',
+  'print-url',
+  'force',
+  'refresh',
+  'offline',
+]);
+
 /**
  * 极简参数解析：
  *   --key=value / --key value / --key（布尔）/ --no-key（false）
@@ -40,6 +52,11 @@ export function parseArgs(argv: string[]): ParsedArgs {
     }
     if (body.startsWith('no-')) {
       flags[body.slice(3)] = false;
+      continue;
+    }
+
+    if (BOOLEAN_FLAGS.has(body)) {
+      flags[body] = true;
       continue;
     }
 

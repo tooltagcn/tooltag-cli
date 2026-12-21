@@ -1,20 +1,26 @@
 import { parseArgs } from '../lib/args';
 import { openUrl } from '../lib/browser';
-import { findTool, suggestSlugs } from '../lib/catalog';
+import { findTool, suggestSlugs, type CatalogInput } from '../lib/catalog';
 import { CliError, EXIT } from '../lib/errors';
 import { readSourceResult, readStdin, stdinIsPiped, type SourceResult } from '../lib/io';
+import { loadCatalog } from '../lib/manifest';
 import { deliver } from '../lib/transport';
 
-const KNOWN_FLAGS = new Set(['file', 'help', 'print-url', 'open', 'force', 'browser']);
+const KNOWN_FLAGS = new Set([
+  'file',
+  'help',
+  'print-url',
+  'open',
+  'force',
+  'browser',
+  'refresh',
+  'offline',
+]);
 
-/**
- * Tools that take two inputs: slug → the two state fields on the web tool.
- * The payload is a plain object, which the page's apply / applyShareContent accepts.
- */
-const MULTI_INPUT: Record<string, [string, string]> = {
-  diff: ['leftContent', 'rightContent'],
-  'json-diff': ['leftText', 'rightText'],
-};
+/** Manifest 中声明的受控输入适配器；CLI 只执行这里白名单内的语义。 */
+const SUPPORTED_ADAPTERS = new Set(['curl-request']);
+
+const DEFAULT_INPUT: CatalogInput = { mode: 'single', accepts: ['text'] };
 
 /** Accepts a slug, /tools/<slug>, or a full URL. */
 function resolveSlug(target: string): string {
@@ -47,6 +53,67 @@ function baseUrl(): string {
   return (process.env.TOOLTAG_BASE_URL || 'https://tooltag.cn').replace(/\/+$/, '');
 }
 
+/**
+ * 根据 manifest 声明的 input 协议收集输入并构造分享载荷：
+ *   - single：单个文本输入，载荷为字符串（http-client 的 curl 适配由页面解析）
+ *   - fields：多个输入映射成对象，key 为 manifest 里的 payloadKey
+ *   - none：不需要输入，只打开工具页
+ */
+async function collectInput(
+  slug: string,
+  inputSpec: CatalogInput,
+  positionals: string[],
+  fileFlag: unknown
+): Promise<unknown> {
+  if (inputSpec.adapter && !SUPPORTED_ADAPTERS.has(inputSpec.adapter)) {
+    process.stderr.write(
+      `Note: tool "${slug}" declares input adapter "${inputSpec.adapter}" which this CLI version does not support; passing raw input.\n`
+    );
+  }
+
+  if (inputSpec.mode === 'none') {
+    if (positionals.length > 1 || typeof fileFlag === 'string' || stdinIsPiped()) {
+      process.stderr.write(
+        `Note: tool "${slug}" does not accept input; opening the page without a payload.\n`
+      );
+    }
+    return undefined;
+  }
+
+  if (inputSpec.mode === 'fields') {
+    const fields = inputSpec.fields ?? [];
+    const sources = positionals.slice(1, 1 + fields.length);
+    if (sources.length !== fields.length) {
+      const labels = fields.map((field) => field.label['en-US'] || field.payloadKey).join(', ');
+      const placeholders = fields.map((_, index) => `<input${index + 1}>`).join(' ');
+      throw new CliError(
+        `tooltag show ${slug} needs ${fields.length} inputs (${labels}).\n` +
+          `Example: tooltag show ${slug} ${placeholders}`,
+        EXIT.USAGE
+      );
+    }
+    const results = await Promise.all(sources.map((source) => readSourceResult(source)));
+    const binary = results.map((result) => result.binaryKind).find(Boolean);
+    if (binary) {
+      warnBinary(binary);
+      return undefined;
+    }
+    const payload: Record<string, string> = {};
+    fields.forEach((field, index) => {
+      payload[field.payloadKey] = results[index]!.text ?? '';
+    });
+    return payload;
+  }
+
+  const source = typeof fileFlag === 'string' ? fileFlag : positionals[1];
+  const resolved = await resolveForShow(source);
+  if (resolved.binaryKind) {
+    warnBinary(resolved.binaryKind);
+    return undefined;
+  }
+  return resolved.text;
+}
+
 export async function showCommand(argv: string[]): Promise<number> {
   const { positionals, flags } = parseArgs(argv);
 
@@ -54,9 +121,12 @@ export async function showCommand(argv: string[]): Promise<number> {
   if (!target) throw new CliError('Missing tool name. Run "tooltag help show".', EXIT.USAGE);
 
   const slug = resolveSlug(target);
-  const tool = findTool(slug);
+  const refresh = flags.refresh === true;
+  const offline = flags.offline === true;
+  const { catalog } = await loadCatalog({ refresh, offline });
+  const tool = findTool(slug, catalog.tools);
   if (!tool && flags.force !== true) {
-    const suggestions = suggestSlugs(slug);
+    const suggestions = suggestSlugs(slug, catalog.tools);
     const hint = suggestions.length ? `\nDid you mean: ${suggestions.join(', ')}` : '';
     throw new CliError(
       `Unknown tool: ${slug}${hint}\nRun "tooltag tools" to list web tools, or add --force to open the path as-is.`,
@@ -64,37 +134,8 @@ export async function showCommand(argv: string[]): Promise<number> {
     );
   }
 
-  let input: unknown;
-  const multiFields = MULTI_INPUT[slug];
-
-  if (multiFields) {
-    const sources = positionals.slice(1, 3);
-    if (sources.length !== 2) {
-      throw new CliError(
-        `tooltag show ${slug} needs two inputs (file, literal, or -).\n` +
-          `Example: tooltag show ${slug} a.txt b.txt`,
-        EXIT.USAGE
-      );
-    }
-    const [left, right] = await Promise.all([
-      readSourceResult(sources[0]!),
-      readSourceResult(sources[1]!),
-    ]);
-    const binary = left.binaryKind || right.binaryKind;
-    if (binary) {
-      warnBinary(binary);
-    } else {
-      input = { [multiFields[0]]: left.text ?? '', [multiFields[1]]: right.text ?? '' };
-    }
-  } else {
-    const source = typeof flags.file === 'string' ? flags.file : positionals[1];
-    const resolved = await resolveForShow(source);
-    if (resolved.binaryKind) {
-      warnBinary(resolved.binaryKind);
-    } else {
-      input = resolved.text;
-    }
-  }
+  const inputSpec = tool?.input ?? DEFAULT_INPUT;
+  let input: unknown = await collectInput(slug, inputSpec, positionals, flags.file);
 
   // Empty stdin (or an empty pipe in scripts) means "just open the page".
   if (typeof input === 'string' && input.trim() === '') input = undefined;

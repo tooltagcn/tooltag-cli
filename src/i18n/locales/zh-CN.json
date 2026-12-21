@@ -2,7 +2,10 @@
   "meta": {
     "title": "tooltag — 常用命令行工具：本地处理 JSON / 文本，或把本机数据交给 ToolTag 可视化",
     "usage": "用法: tooltag <command> [options]",
-    "quickStart": ["tooltag help", "tooltag help show"],
+    "quickStart": [
+      "tooltag help",
+      "tooltag help show"
+    ],
     "hint": "用 tooltag help <命令> 查看细节；tooltag help --all 打印全部命令页。",
     "noResults": "没有匹配「{q}」的帮助内容。可以试试 tooltag help --all。",
     "searchHeader": "匹配「{q}」的帮助",
@@ -33,25 +36,48 @@
   "env": {
     "TOOLTAG_BASE_URL": "覆盖站点 origin，默认 https://tooltag.cn，仅用于开发验证",
     "BROWSER": "指定浏览器可执行文件",
-    "TOOLTAG_LANG": "帮助语言：zh 或 en，默认跟随系统"
+    "TOOLTAG_LANG": "帮助语言：zh 或 en，默认跟随系统",
+    "TOOLTAG_OFFLINE": "设为 1 时禁用远端工具清单请求，只用本地缓存 / 内置目录",
+    "TOOLTAG_MANIFEST_URL": "覆盖远端工具清单地址（默认 ${TOOLTAG_BASE_URL}/tool-manifest.json）",
+    "TOOLTAG_CACHE_DIR": "覆盖工具清单本地缓存目录（默认 ~/.cache/tooltag）"
   },
   "cmd": {
     "help": {
       "summary": "查看帮助、搜索命令",
       "usage": "tooltag help [命令] [--all] [--json] [--lang zh|en]",
       "args": [
-        { "name": "命令", "desc": "命令名或搜索词；省略时显示总览" }
+        {
+          "name": "命令",
+          "desc": "命令名或搜索词；省略时显示总览"
+        }
       ],
       "flags": [
-        { "name": "--all", "desc": "打印全部命令页" },
-        { "name": "--json", "desc": "输出结构化数据，供脚本或 AI 使用" },
-        { "name": "--lang zh|en", "desc": "覆盖系统语言" }
+        {
+          "name": "--all",
+          "desc": "打印全部命令页"
+        },
+        {
+          "name": "--json",
+          "desc": "输出结构化数据，供脚本或 AI 使用"
+        },
+        {
+          "name": "--lang zh|en",
+          "desc": "覆盖系统语言"
+        }
       ],
       "notes": [
         "输入不是已知命令时，自动按关键词搜索。",
         "帮助语言默认跟随系统，取不到时使用英文。"
       ],
-      "keywords": ["帮助", "搜索", "用法", "help", "search", "usage", "docs"],
+      "keywords": [
+        "帮助",
+        "搜索",
+        "用法",
+        "help",
+        "search",
+        "usage",
+        "docs"
+      ],
       "examples": [
         "tooltag help",
         "tooltag help show",
@@ -63,42 +89,114 @@
       "summary": "用本机数据打开 ToolTag 网页工具",
       "usage": "tooltag show <工具|URL> [输入] [选项]",
       "args": [
-        { "name": "工具", "desc": "工具 slug 或完整地址，如 json、/tools/json、https://tooltag.cn/tools/json" },
-        { "name": "输入", "desc": "文件路径、字面量、- 表示 stdin；省略时读管道" }
+        {
+          "name": "工具",
+          "desc": "工具 slug 或完整地址，如 json、/tools/json、https://tooltag.cn/tools/json"
+        },
+        {
+          "name": "输入",
+          "desc": "文件路径、字面量、- 表示 stdin；省略时读管道"
+        }
       ],
       "flags": [
-        { "name": "--file <路径>", "desc": "强制从文件读取" },
-        { "name": "--print-url", "desc": "把最终 URL 打到 stdout" },
-        { "name": "--no-open", "desc": "只组装 URL，不打开浏览器" },
-        { "name": "--force", "desc": "跳过工具 slug 校验，按路径直接打开" },
-        { "name": "--browser <名>", "desc": "指定浏览器，等价于 BROWSER 环境变量" },
-        { "name": "--<任意>", "desc": "作为工具选项一并传递，会在 stderr 提示" }
+        {
+          "name": "--file <路径>",
+          "desc": "强制从文件读取"
+        },
+        {
+          "name": "--print-url",
+          "desc": "把最终 URL 打到 stdout"
+        },
+        {
+          "name": "--no-open",
+          "desc": "只组装 URL，不打开浏览器"
+        },
+        {
+          "name": "--force",
+          "desc": "跳过工具 slug 校验，按路径直接打开"
+        },
+        {
+          "name": "--browser <名>",
+          "desc": "指定浏览器，等价于 BROWSER 环境变量"
+        },
+        {
+          "name": "--<任意>",
+          "desc": "作为工具选项一并传递，会在 stderr 提示"
+        },
+        {
+          "name": "--refresh",
+          "desc": "忽略缓存 TTL，强制从远端刷新工具清单"
+        },
+        {
+          "name": "--offline",
+          "desc": "不访问网络，仅使用本地缓存或内置目录"
+        }
       ],
       "notes": [
         "数据不出本机：小载荷走链接片段，超过上限写本机暂存文件，2 小时后自动清理。",
-        "双输入工具（diff / json-diff）在工具名后写两个来源，- 表示 stdin。",
+        "输入方式由远端工具清单声明（单输入 / 多字段 / 无输入）；diff、json-diff 等多字段工具按声明依次接收多个来源，- 表示 stdin。",
+        "工具清单优先从远端加载，失败回退本地缓存与内置目录；--refresh 强制刷新，--offline 禁用联网。",
         "二进制文件（xlsx、pdf、图片等）会被拦下，并提示到页面内手动上传。",
         "浏览器打开失败（退出码 3）时，URL 仍会打到 stdout，可直接复制给用户。"
       ],
-      "keywords": ["打开", "可视化", "网页", "浏览器", "上传", "show", "open", "browser", "visualize"],
+      "keywords": [
+        "打开",
+        "可视化",
+        "网页",
+        "浏览器",
+        "上传",
+        "show",
+        "open",
+        "browser",
+        "visualize"
+      ],
       "examples": [
         "tooltag show json test/data/test_json.json",
         "cat test/data/test_json.json | tooltag show json",
         "tooltag show diff test/data/diff_before.json test/data/diff_after.json",
-        "tooltag show line-chart test/data/chart_series.csv"
+        "tooltag show line-chart test/data/chart_series.csv",
+        "tooltag show http-client test/data/http_request.curl"
       ]
     },
     "tools": {
       "summary": "列出或搜索网页工具",
       "usage": "tooltag tools [关键词] [--json]",
       "args": [
-        { "name": "关键词", "desc": "按 slug、中英文标题、关键词做子串匹配；省略时列出全部" }
+        {
+          "name": "关键词",
+          "desc": "按 slug、中英文标题、关键词做子串匹配；省略时列出全部"
+        }
       ],
       "flags": [
-        { "name": "--json", "desc": "输出完整目录的 JSON" }
+        {
+          "name": "--json",
+          "desc": "输出完整目录的 JSON"
+        },
+        {
+          "name": "--refresh",
+          "desc": "忽略缓存 TTL，强制从远端刷新工具清单"
+        },
+        {
+          "name": "--offline",
+          "desc": "不访问网络，仅使用本地缓存或内置目录"
+        }
       ],
-      "notes": ["只搜索网页工具目录；命令的帮助请用 tooltag help。"],
-      "keywords": ["工具列表", "目录", "搜索", "tools", "list", "catalog"],
+      "notes": [
+        "只搜索网页工具目录；命令的帮助请用 tooltag help。",
+        "目录优先来自远端工具清单，失败回退本地缓存与内置目录；--refresh 强制刷新，--offline 禁用联网。"
+      ],
+      "keywords": [
+        "工具列表",
+        "目录",
+        "搜索",
+        "tools",
+        "list",
+        "catalog",
+        "刷新",
+        "离线",
+        "refresh",
+        "offline"
+      ],
       "examples": [
         "tooltag tools",
         "tooltag tools 正则",
@@ -109,13 +207,29 @@
       "summary": "格式化、压缩、校验 JSON",
       "usage": "tooltag json <fmt|min|validate> [输入] [--indent 2|4|8]",
       "args": [
-        { "name": "输入", "desc": "文件路径、字面量、- 表示 stdin；省略时读管道" }
+        {
+          "name": "输入",
+          "desc": "文件路径、字面量、- 表示 stdin；省略时读管道"
+        }
       ],
       "flags": [
-        { "name": "--indent 2|4|8", "desc": "格式化缩进，默认 2" }
+        {
+          "name": "--indent 2|4|8",
+          "desc": "格式化缩进，默认 2"
+        }
       ],
-      "notes": ["非法 JSON 以退出码 1 结束，可直接用于脚本判断。"],
-      "keywords": ["json", "格式化", "压缩", "校验", "format", "minify", "validate"],
+      "notes": [
+        "非法 JSON 以退出码 1 结束，可直接用于脚本判断。"
+      ],
+      "keywords": [
+        "json",
+        "格式化",
+        "压缩",
+        "校验",
+        "format",
+        "minify",
+        "validate"
+      ],
       "examples": [
         "tooltag json fmt test/data/test_json.json --indent 4",
         "cat test/data/test_json.json | tooltag json min",
@@ -126,15 +240,27 @@
       "summary": "逐行对比两个文本文件",
       "usage": "tooltag diff <文件A> <文件B>",
       "args": [
-        { "name": "文件A", "desc": "左侧文件" },
-        { "name": "文件B", "desc": "右侧文件" }
+        {
+          "name": "文件A",
+          "desc": "左侧文件"
+        },
+        {
+          "name": "文件B",
+          "desc": "右侧文件"
+        }
       ],
       "flags": [],
       "notes": [
         "前缀与常见 diff 一致：空格表示相同，- 只在 A 中，+ 只在 B 中。",
         "只接受两个文件；需要比较管道内容时请先落盘。"
       ],
-      "keywords": ["对比", "差异", "比较", "diff", "compare"],
+      "keywords": [
+        "对比",
+        "差异",
+        "比较",
+        "diff",
+        "compare"
+      ],
       "examples": [
         "tooltag diff test/data/diff_before.json test/data/diff_after.json",
         "tooltag diff test/data/diff_before.json test/data/diff_after.json | grep '^+'"
@@ -144,11 +270,21 @@
       "summary": "Base64 编解码",
       "usage": "tooltag b64 <enc|dec> [输入]",
       "args": [
-        { "name": "输入", "desc": "文件路径、字面量、- 表示 stdin；省略时读管道" }
+        {
+          "name": "输入",
+          "desc": "文件路径、字面量、- 表示 stdin；省略时读管道"
+        }
       ],
       "flags": [],
       "notes": [],
-      "keywords": ["base64", "编码", "解码", "encode", "decode", "b64"],
+      "keywords": [
+        "base64",
+        "编码",
+        "解码",
+        "encode",
+        "decode",
+        "b64"
+      ],
       "examples": [
         "tooltag b64 enc \"hello\"",
         "tooltag b64 dec \"aGVsbG8=\"",
@@ -160,11 +296,22 @@
       "summary": "URL 百分号编解码",
       "usage": "tooltag url <enc|dec> [输入]",
       "args": [
-        { "name": "输入", "desc": "文件路径、字面量、- 表示 stdin；省略时读管道" }
+        {
+          "name": "输入",
+          "desc": "文件路径、字面量、- 表示 stdin；省略时读管道"
+        }
       ],
       "flags": [],
       "notes": [],
-      "keywords": ["url", "编码", "解码", "转义", "encode", "decode", "percent"],
+      "keywords": [
+        "url",
+        "编码",
+        "解码",
+        "转义",
+        "encode",
+        "decode",
+        "percent"
+      ],
       "examples": [
         "tooltag url enc \"a=1&b=中文\"",
         "tooltag url dec \"a%3D1%26b%3D%E4%B8%AD%E6%96%87\"",
@@ -175,11 +322,23 @@
       "summary": "计算 MD5 / SHA 摘要",
       "usage": "tooltag hash <md5|sha1|sha256|sha512> [输入]",
       "args": [
-        { "name": "输入", "desc": "文件路径、字面量、- 表示 stdin；省略时读管道" }
+        {
+          "name": "输入",
+          "desc": "文件路径、字面量、- 表示 stdin；省略时读管道"
+        }
       ],
       "flags": [],
-      "notes": ["输出小写十六进制。"],
-      "keywords": ["摘要", "哈希", "散列", "hash", "md5", "sha"],
+      "notes": [
+        "输出小写十六进制。"
+      ],
+      "keywords": [
+        "摘要",
+        "哈希",
+        "散列",
+        "hash",
+        "md5",
+        "sha"
+      ],
       "examples": [
         "tooltag hash sha256 test/data/test_json.json",
         "printf 'hello' | tooltag hash md5",
@@ -190,11 +349,24 @@
       "summary": "Unix 时间戳与 ISO-8601 互转",
       "usage": "tooltag ts [时间戳|ISO8601]",
       "args": [
-        { "name": "时间戳", "desc": "秒或毫秒，自动识别；也可以是 ISO-8601 字符串" }
+        {
+          "name": "时间戳",
+          "desc": "秒或毫秒，自动识别；也可以是 ISO-8601 字符串"
+        }
       ],
       "flags": [],
-      "notes": ["不带参数时输出当前时间的 unix、毫秒与 ISO 表示。"],
-      "keywords": ["时间", "时间戳", "时间转换", "timestamp", "unix", "iso", "date"],
+      "notes": [
+        "不带参数时输出当前时间的 unix、毫秒与 ISO 表示。"
+      ],
+      "keywords": [
+        "时间",
+        "时间戳",
+        "时间转换",
+        "timestamp",
+        "unix",
+        "iso",
+        "date"
+      ],
       "examples": [
         "tooltag ts",
         "tooltag ts 1765500000",
@@ -207,13 +379,24 @@
       "summary": "格式化 JSON",
       "usage": "tooltag json fmt [输入] [--indent 2|4|8]",
       "args": [
-        { "name": "输入", "desc": "文件路径、字面量、- 表示 stdin；省略时读管道" }
+        {
+          "name": "输入",
+          "desc": "文件路径、字面量、- 表示 stdin；省略时读管道"
+        }
       ],
       "flags": [
-        { "name": "--indent 2|4|8", "desc": "缩进宽度，默认 2" }
+        {
+          "name": "--indent 2|4|8",
+          "desc": "缩进宽度，默认 2"
+        }
       ],
       "notes": [],
-      "keywords": ["格式化", "美化", "format", "pretty"],
+      "keywords": [
+        "格式化",
+        "美化",
+        "format",
+        "pretty"
+      ],
       "examples": [
         "tooltag json fmt test/data/test_json.json",
         "tooltag json fmt test/data/test_json.json --indent 4"
@@ -223,11 +406,19 @@
       "summary": "压缩为单行",
       "usage": "tooltag json min [输入]",
       "args": [
-        { "name": "输入", "desc": "文件路径、字面量、- 表示 stdin；省略时读管道" }
+        {
+          "name": "输入",
+          "desc": "文件路径、字面量、- 表示 stdin；省略时读管道"
+        }
       ],
       "flags": [],
       "notes": [],
-      "keywords": ["压缩", "单行", "minify", "compact"],
+      "keywords": [
+        "压缩",
+        "单行",
+        "minify",
+        "compact"
+      ],
       "examples": [
         "tooltag json min test/data/test_json.json",
         "cat test/data/test_json.json | tooltag json min"
@@ -237,11 +428,21 @@
       "summary": "校验 JSON 并输出类型",
       "usage": "tooltag json validate [输入]",
       "args": [
-        { "name": "输入", "desc": "文件路径、字面量、- 表示 stdin；省略时读管道" }
+        {
+          "name": "输入",
+          "desc": "文件路径、字面量、- 表示 stdin；省略时读管道"
+        }
       ],
       "flags": [],
-      "notes": ["非法 JSON 以退出码 1 结束。"],
-      "keywords": ["校验", "验证", "validate", "check"],
+      "notes": [
+        "非法 JSON 以退出码 1 结束。"
+      ],
+      "keywords": [
+        "校验",
+        "验证",
+        "validate",
+        "check"
+      ],
       "examples": [
         "tooltag json validate test/data/test_json.json",
         "echo '{\"a\":1}' | tooltag json validate"

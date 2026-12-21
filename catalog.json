@@ -1,7 +1,66 @@
 {
-  "generatedAt": "2026-12-21T23:37:38.464Z",
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-21T23:48:00.112Z",
   "source": "tooltag-fe/config/tools.config.js",
   "basePath": "/tools",
+  "categories": [
+    {
+      "id": "playground",
+      "name": {
+        "zh-CN": "Playground",
+        "en-US": "Playground"
+      }
+    },
+    {
+      "id": "conversion",
+      "name": {
+        "zh-CN": "转换工具",
+        "en-US": "Conversion Tools"
+      }
+    },
+    {
+      "id": "encrypt",
+      "name": {
+        "zh-CN": "加密解密",
+        "en-US": "Encrypt/Decrypt"
+      }
+    },
+    {
+      "id": "command",
+      "name": {
+        "zh-CN": "命令工具",
+        "en-US": "Command Tools"
+      }
+    },
+    {
+      "id": "education",
+      "name": {
+        "zh-CN": "教育工具",
+        "en-US": "Education Tools"
+      }
+    },
+    {
+      "id": "utility",
+      "name": {
+        "zh-CN": "实用工具",
+        "en-US": "Utilities"
+      }
+    },
+    {
+      "id": "image-processing",
+      "name": {
+        "zh-CN": "图片处理",
+        "en-US": "Image Processing"
+      }
+    },
+    {
+      "id": "data-processing",
+      "name": {
+        "zh-CN": "数据处理",
+        "en-US": "Data Processing"
+      }
+    }
+  ],
   "tools": [
     {
       "slug": "json",
@@ -26,7 +85,13 @@
         "conversion",
         "online tool"
       ],
-      "path": "/tools/json"
+      "path": "/tools/json",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "json-to-code",
@@ -56,7 +121,13 @@
         "json to mysql",
         "online tool"
       ],
-      "path": "/tools/json-to-code"
+      "path": "/tools/json-to-code",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "code-to-json",
@@ -82,7 +153,13 @@
         "js to json",
         "online tool"
       ],
-      "path": "/tools/code-to-json"
+      "path": "/tools/code-to-json",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "json-diff",
@@ -105,7 +182,26 @@
         "json difference",
         "online tool"
       ],
-      "path": "/tools/json-diff"
+      "path": "/tools/json-diff",
+      "input": {
+        "mode": "fields",
+        "fields": [
+          {
+            "payloadKey": "leftText",
+            "label": {
+              "zh-CN": "左侧 JSON",
+              "en-US": "Left JSON"
+            }
+          },
+          {
+            "payloadKey": "rightText",
+            "label": {
+              "zh-CN": "右侧 JSON",
+              "en-US": "Right JSON"
+            }
+          }
+        ]
+      }
     },
     {
       "slug": "json-schema",
@@ -128,7 +224,13 @@
         "schema generation",
         "online tool"
       ],
-      "path": "/tools/json-schema"
+      "path": "/tools/json-schema",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "json-yaml",
@@ -150,7 +252,13 @@
         "yaml to json",
         "online tool"
       ],
-      "path": "/tools/json-yaml"
+      "path": "/tools/json-yaml",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "json-xml",
@@ -172,7 +280,13 @@
         "xml to json",
         "online tool"
       ],
-      "path": "/tools/json-xml"
+      "path": "/tools/json-xml",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "json-ndjson",
@@ -194,7 +308,13 @@
         "json to ndjson",
         "online tool"
       ],
-      "path": "/tools/json-ndjson"
+      "path": "/tools/json-ndjson",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "mermaid",
@@ -219,7 +339,13 @@
         "online drawing",
         "visualization"
       ],
-      "path": "/tools/mermaid"
+      "path": "/tools/mermaid",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "markdown",
@@ -250,7 +376,13 @@
         "flowchart",
         "online markdown"
       ],
-      "path": "/tools/markdown"
+      "path": "/tools/markdown",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "mind-map",
@@ -277,7 +409,13 @@
         "import",
         "export"
       ],
-      "path": "/tools/mind-map"
+      "path": "/tools/mind-map",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "image-preview",
@@ -301,7 +439,13 @@
         "online viewer",
         "image editor"
       ],
-      "path": "/tools/image-preview"
+      "path": "/tools/image-preview",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "image-composition",
@@ -325,7 +469,13 @@
         "layer editing",
         "multi-image processing"
       ],
-      "path": "/tools/image-composition"
+      "path": "/tools/image-composition",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "password-generator",
@@ -349,7 +499,13 @@
         "security tool",
         "password strength"
       ],
-      "path": "/tools/password-generator"
+      "path": "/tools/password-generator",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "keyboard-typing",
@@ -373,7 +529,13 @@
         "input speed",
         "skill practice"
       ],
-      "path": "/tools/keyboard-typing"
+      "path": "/tools/keyboard-typing",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "excel2json",
@@ -397,7 +559,13 @@
         "data processing",
         "format conversion"
       ],
-      "path": "/tools/excel2json"
+      "path": "/tools/excel2json",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "hex",
@@ -421,7 +589,13 @@
         "number conversion",
         "development tool"
       ],
-      "path": "/tools/hex"
+      "path": "/tools/hex",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "timestamp",
@@ -445,7 +619,13 @@
         "time format",
         "development tool"
       ],
-      "path": "/tools/timestamp"
+      "path": "/tools/timestamp",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "url2params",
@@ -469,7 +649,13 @@
         "parameter extraction",
         "development tool"
       ],
-      "path": "/tools/url2params"
+      "path": "/tools/url2params",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "color",
@@ -496,7 +682,13 @@
         "conversion",
         "development tool"
       ],
-      "path": "/tools/color"
+      "path": "/tools/color",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "char-format",
@@ -520,7 +712,13 @@
         "string conversion",
         "development tool"
       ],
-      "path": "/tools/char-format"
+      "path": "/tools/char-format",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "length-converter",
@@ -564,7 +762,13 @@
         "metric",
         "imperial"
       ],
-      "path": "/tools/length-converter"
+      "path": "/tools/length-converter",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "pressure-converter",
@@ -598,7 +802,13 @@
         "mmhg",
         "mmh2o"
       ],
-      "path": "/tools/pressure-converter"
+      "path": "/tools/pressure-converter",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "volume-converter",
@@ -634,7 +844,13 @@
         "fluid ounce",
         "cubic foot"
       ],
-      "path": "/tools/volume-converter"
+      "path": "/tools/volume-converter",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "heat-converter",
@@ -667,7 +883,13 @@
         "btu",
         "joule"
       ],
-      "path": "/tools/heat-converter"
+      "path": "/tools/heat-converter",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "area-converter",
@@ -700,7 +922,13 @@
         "acre",
         "square foot"
       ],
-      "path": "/tools/area-converter"
+      "path": "/tools/area-converter",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "speed-converter",
@@ -731,7 +959,13 @@
         "mach",
         "speed of light"
       ],
-      "path": "/tools/speed-converter"
+      "path": "/tools/speed-converter",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "temperature-converter",
@@ -762,7 +996,13 @@
         "reaumur",
         "temperature conversion"
       ],
-      "path": "/tools/temperature-converter"
+      "path": "/tools/temperature-converter",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "data-size-converter",
@@ -791,7 +1031,13 @@
         "storage unit conversion",
         "binary"
       ],
-      "path": "/tools/data-size-converter"
+      "path": "/tools/data-size-converter",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "power-converter",
@@ -824,7 +1070,13 @@
         "btu/s",
         "newton meter per second"
       ],
-      "path": "/tools/power-converter"
+      "path": "/tools/power-converter",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "xml-formatter",
@@ -848,7 +1100,13 @@
         "xml processing",
         "format conversion"
       ],
-      "path": "/tools/xml-formatter"
+      "path": "/tools/xml-formatter",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "sql-formatter",
@@ -873,7 +1131,13 @@
         "sql parameter fill",
         "database"
       ],
-      "path": "/tools/sql-formatter"
+      "path": "/tools/sql-formatter",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "diff",
@@ -897,7 +1161,26 @@
         "difference comparison",
         "code comparison"
       ],
-      "path": "/tools/diff"
+      "path": "/tools/diff",
+      "input": {
+        "mode": "fields",
+        "fields": [
+          {
+            "payloadKey": "leftContent",
+            "label": {
+              "zh-CN": "左侧文本",
+              "en-US": "Left text"
+            }
+          },
+          {
+            "payloadKey": "rightContent",
+            "label": {
+              "zh-CN": "右侧文本",
+              "en-US": "Right text"
+            }
+          }
+        ]
+      }
     },
     {
       "slug": "doc-converter",
@@ -924,7 +1207,13 @@
         "file conversion",
         "online tool"
       ],
-      "path": "/tools/doc-converter"
+      "path": "/tools/doc-converter",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "encrypt-all",
@@ -948,7 +1237,13 @@
         "development tool",
         "security tool"
       ],
-      "path": "/tools/encrypt-all"
+      "path": "/tools/encrypt-all",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "rc4",
@@ -972,7 +1267,13 @@
         "encryption algorithm",
         "security tool"
       ],
-      "path": "/tools/rc4"
+      "path": "/tools/rc4",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "rabbit",
@@ -996,7 +1297,13 @@
         "high-speed encryption",
         "security tool"
       ],
-      "path": "/tools/rabbit"
+      "path": "/tools/rabbit",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "aes",
@@ -1020,7 +1327,13 @@
         "security algorithm",
         "encryption decryption"
       ],
-      "path": "/tools/aes"
+      "path": "/tools/aes",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "des",
@@ -1044,7 +1357,13 @@
         "data encryption standard",
         "encryption decryption"
       ],
-      "path": "/tools/des"
+      "path": "/tools/des",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "md5",
@@ -1068,7 +1387,13 @@
         "digest algorithm",
         "data verification"
       ],
-      "path": "/tools/md5"
+      "path": "/tools/md5",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "base64",
@@ -1092,7 +1417,13 @@
         "encoding decoding",
         "development tool"
       ],
-      "path": "/tools/base64"
+      "path": "/tools/base64",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "url-encode",
@@ -1116,7 +1447,13 @@
         "encoding conversion",
         "development tool"
       ],
-      "path": "/tools/url-encode"
+      "path": "/tools/url-encode",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "utf8-encode",
@@ -1140,7 +1477,13 @@
         "encoding conversion",
         "development tool"
       ],
-      "path": "/tools/utf8-encode"
+      "path": "/tools/utf8-encode",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "sha",
@@ -1164,7 +1507,13 @@
         "security algorithm",
         "encryption tool"
       ],
-      "path": "/tools/sha"
+      "path": "/tools/sha",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "jwt",
@@ -1188,7 +1537,13 @@
         "token generator",
         "signature verify"
       ],
-      "path": "/tools/jwt"
+      "path": "/tools/jwt",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "text-deduplication",
@@ -1212,7 +1567,13 @@
         "separator processing",
         "text tool"
       ],
-      "path": "/tools/text-deduplication"
+      "path": "/tools/text-deduplication",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "text-split",
@@ -1243,7 +1604,13 @@
         "copy lines",
         "download text"
       ],
-      "path": "/tools/text-split"
+      "path": "/tools/text-split",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "find-duplicates",
@@ -1267,7 +1634,13 @@
         "text compare",
         "duplicate text"
       ],
-      "path": "/tools/find-duplicates"
+      "path": "/tools/find-duplicates",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "text-editor",
@@ -1293,7 +1666,13 @@
         "find replace",
         "text statistics"
       ],
-      "path": "/tools/text-editor"
+      "path": "/tools/text-editor",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "paper-size",
@@ -1319,7 +1698,13 @@
         "B series",
         "C series"
       ],
-      "path": "/tools/paper-size"
+      "path": "/tools/paper-size",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "ip",
@@ -1345,7 +1730,13 @@
         "outbound IP",
         "subnetting"
       ],
-      "path": "/tools/ip"
+      "path": "/tools/ip",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "english-listening",
@@ -1371,7 +1762,13 @@
         "english words",
         "read aloud"
       ],
-      "path": "/tools/english-listening"
+      "path": "/tools/english-listening",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "phonetic",
@@ -1399,7 +1796,13 @@
         "consonant",
         "english pronunciation"
       ],
-      "path": "/tools/phonetic"
+      "path": "/tools/phonetic",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "number-listening",
@@ -1423,7 +1826,13 @@
         "number dictation",
         "read numbers"
       ],
-      "path": "/tools/number-listening"
+      "path": "/tools/number-listening",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "dns",
@@ -1452,7 +1861,13 @@
         "A record",
         "lookup"
       ],
-      "path": "/tools/dns"
+      "path": "/tools/dns",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "sudoku",
@@ -1482,7 +1897,13 @@
         "sudoku generator",
         "A4 sudoku"
       ],
-      "path": "/tools/sudoku"
+      "path": "/tools/sudoku",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "curl",
@@ -1506,7 +1927,13 @@
         "network debugging",
         "development tool"
       ],
-      "path": "/tools/curl"
+      "path": "/tools/curl",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "url-edit",
@@ -1532,7 +1959,13 @@
         "request debugging",
         "dev tool"
       ],
-      "path": "/tools/url-edit"
+      "path": "/tools/url-edit",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "qr-code",
@@ -1556,7 +1989,13 @@
         "scanning",
         "online generation"
       ],
-      "path": "/tools/qr-code"
+      "path": "/tools/qr-code",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "image-converter",
@@ -1580,7 +2019,13 @@
         "jpg to png",
         "png to webp"
       ],
-      "path": "/tools/image-converter"
+      "path": "/tools/image-converter",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "ocr",
@@ -1607,7 +2052,13 @@
         "local recognition",
         "online tool"
       ],
-      "path": "/tools/ocr"
+      "path": "/tools/ocr",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "img-nine-crop",
@@ -1633,7 +2084,13 @@
         "photo grid",
         "crop grid"
       ],
-      "path": "/tools/img-nine-crop"
+      "path": "/tools/img-nine-crop",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "id-photo",
@@ -1660,7 +2117,13 @@
         "background remover",
         "print layout"
       ],
-      "path": "/tools/id-photo"
+      "path": "/tools/id-photo",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "crontab",
@@ -1686,7 +2149,13 @@
         "cron expression",
         "execution time"
       ],
-      "path": "/tools/crontab"
+      "path": "/tools/crontab",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "data-analysis",
@@ -1718,7 +2187,13 @@
         "violin plot",
         "online tool"
       ],
-      "path": "/tools/data-analysis"
+      "path": "/tools/data-analysis",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "regex",
@@ -1745,7 +2220,13 @@
         "capture group",
         "online tool"
       ],
-      "path": "/tools/regex"
+      "path": "/tools/regex",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "commons",
@@ -1774,7 +2255,13 @@
         "reference",
         "encoding"
       ],
-      "path": "/tools/commons"
+      "path": "/tools/commons",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "line-chart",
@@ -1805,7 +2292,13 @@
         "filter",
         "online tool"
       ],
-      "path": "/tools/line-chart"
+      "path": "/tools/line-chart",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "funnel-chart",
@@ -1835,7 +2328,13 @@
         "filter",
         "online tool"
       ],
-      "path": "/tools/funnel-chart"
+      "path": "/tools/funnel-chart",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "websocket-test",
@@ -1864,7 +2363,13 @@
         "test",
         "debug"
       ],
-      "path": "/tools/websocket-test"
+      "path": "/tools/websocket-test",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "sse-test",
@@ -1891,7 +2396,13 @@
         "subscribe",
         "test"
       ],
-      "path": "/tools/sse-test"
+      "path": "/tools/sse-test",
+      "input": {
+        "mode": "single",
+        "accepts": [
+          "text"
+        ]
+      }
     },
     {
       "slug": "http-client",
@@ -1922,7 +2433,19 @@
         "headers",
         "online postman"
       ],
-      "path": "/tools/http-client"
+      "path": "/tools/http-client",
+      "input": {
+        "mode": "single",
+        "label": {
+          "zh-CN": "URL 或 cURL 命令",
+          "en-US": "URL or cURL command"
+        },
+        "accepts": [
+          "url",
+          "curl"
+        ],
+        "adapter": "curl-request"
+      }
     }
   ]
 }

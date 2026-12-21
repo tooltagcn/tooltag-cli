@@ -1,6 +1,7 @@
 import { parseArgs } from '../lib/args';
-import { catalog, searchTools } from '../lib/catalog';
+import { searchTools } from '../lib/catalog';
 import { EXIT } from '../lib/errors';
+import { loadCatalog } from '../lib/manifest';
 
 /** CJK characters take two columns; keeps terminal tables aligned. */
 function displayWidth(text: string): number {
@@ -16,10 +17,14 @@ function pad(text: string, width: number): string {
   return text + ' '.repeat(Math.max(0, width - displayWidth(text)));
 }
 
-export function toolsCommand(argv: string[]): number {
+export async function toolsCommand(argv: string[]): Promise<number> {
   const { positionals, flags } = parseArgs(argv);
   const query = positionals.join(' ');
-  const results = searchTools(query);
+  const { catalog } = await loadCatalog({
+    refresh: flags.refresh === true,
+    offline: flags.offline === true,
+  });
+  const results = searchTools(query, catalog.tools);
 
   if (flags.json === true) {
     process.stdout.write(`${JSON.stringify(results, null, 2)}\n`);

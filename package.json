@@ -24,8 +24,9 @@
     "typecheck": "tsc --noEmit",
     "gen:catalog": "node scripts/gen-catalog.mjs",
     "prepublishOnly": "npm run build",
-    "test": "npm run typecheck && tsx scripts/check-help.ts",
-    "check:help": "tsx scripts/check-help.ts"
+    "test": "npm run typecheck && tsx scripts/check-help.ts && tsx scripts/check-catalog.ts",
+    "check:help": "tsx scripts/check-help.ts",
+    "check:catalog": "tsx scripts/check-catalog.ts"
   },
   "dependencies": {
     "fuse.js": "^7.1.0",
