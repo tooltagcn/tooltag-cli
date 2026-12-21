@@ -131,7 +131,7 @@ interface RegistryEntry {
 
 - 实现沿用前端侧边栏的 Fuse.js 配置：`threshold: 0.4`、`ignoreLocation: true`、`minMatchCharLength: 1`。
 - 索引字段：`name`、`keywords`、`summary`、`usage`、参数名、选项名、示例文本。
-- 索引范围：命令与其子命令。**不包含** 70 个网页工具（那是 `tooltag tools` 的职责，混在一起会让 `help json` 出现两个 json）。
+- 索引范围：命令与其子命令。**不包含** 72 个网页工具（那是 `tooltag tools` 的职责，混在一起会让 `help json` 出现两个 json）。
 - 结果展示：`名称  面包屑路径` + 摘要首行；无结果时提示可用 `--all`。
 
 ## 7. 文案规范

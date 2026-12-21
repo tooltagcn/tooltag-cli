@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-12T07:47:40.898Z",
+  "generatedAt": "2026-12-21T23:37:38.464Z",
   "source": "tooltag-fe/config/tools.config.js",
   "basePath": "/tools",
   "tools": [
@@ -1455,6 +1455,36 @@
       "path": "/tools/dns"
     },
     {
+      "slug": "sudoku",
+      "category": "education",
+      "title": {
+        "zh-CN": "数独游戏",
+        "en-US": "Sudoku Game"
+      },
+      "description": {
+        "zh-CN": "在线生成 9×9 数独题目，支持多档难度与 A4 打印排版（1 / 1×2 / 2×2 / 3×2），可选不重复、横向重复或纵向重复，一键下载 PDF 打印练习",
+        "en-US": "Generate 9×9 Sudoku puzzles in several difficulty levels with A4 print layouts (1 / 1×2 / 2×2 / 3×2), optional no repeat, horizontal or vertical repeat, and download them as PDF"
+      },
+      "keywords": [
+        "数独",
+        "数独题目",
+        "数独打印",
+        "数独下载",
+        "9宫格数独",
+        "数独生成",
+        "A4数独",
+        "tooltag",
+        "sudoku",
+        "sudoku puzzle",
+        "sudoku printable",
+        "sudoku download",
+        "9x9 sudoku",
+        "sudoku generator",
+        "A4 sudoku"
+      ],
+      "path": "/tools/sudoku"
+    },
+    {
       "slug": "curl",
       "category": "command",
       "title": {
@@ -1862,6 +1892,37 @@
         "test"
       ],
       "path": "/tools/sse-test"
+    },
+    {
+      "slug": "http-client",
+      "category": "utility",
+      "title": {
+        "zh-CN": "HTTP 请求",
+        "en-US": "HTTP Request"
+      },
+      "description": {
+        "zh-CN": "在线 HTTP 请求调试：支持常用方法、请求头与请求体，浏览器直连发送；遇跨域拦截时明确提示，并可一键复制 cURL 到终端执行",
+        "en-US": "Send HTTP requests online: choose a method, add headers and a body, and send directly from your browser. CORS failures are explained clearly, with a one-click cURL command to run in your terminal"
+      },
+      "keywords": [
+        "HTTP请求",
+        "在线接口调试",
+        "API调试",
+        "curl",
+        "跨域",
+        "CORS",
+        "GET",
+        "POST",
+        "请求头",
+        "在线postman",
+        "tooltag",
+        "HTTP request",
+        "online API testing",
+        "API debug",
+        "headers",
+        "online postman"
+      ],
+      "path": "/tools/http-client"
     }
   ]
 }

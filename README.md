@@ -352,7 +352,7 @@ $ tooltag tools json --json
 | `tooltag hash md5\|sha1\|sha256\|sha512 [输入]` | 摘要 |
 | `tooltag ts [时间戳\|ISO8601]` | 时间互转 |
 | `tooltag show <工具\|URL> [输入]` | 打开 ToolTag 网页工具 |
-| `tooltag tools [关键词] [--json]` | 列出 / 搜索 70 个工具 |
+| `tooltag tools [关键词] [--json]` | 列出 / 搜索 72 个工具 |
 | `tooltag help [command]` | 帮助 |
 
 `[输入]` 可以是文件路径、字面量内容、`-`（stdin），或省略并使用管道。
