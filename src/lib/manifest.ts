@@ -52,7 +52,7 @@ export function manifestUrl(): string {
   return `${resolveBaseUrl()}/tool-manifest.json`;
 }
 
-function cacheDir(): string {
+export function cacheDir(): string {
   const override = (process.env.TOOLTAG_CACHE_DIR || '').trim();
   if (override) return override;
   if (process.platform === 'win32') {

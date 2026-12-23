@@ -378,9 +378,9 @@ $ tooltag tools json --json
 |---|---|---|
 | ≤ 1800 | `#data=<载荷>` | 舒适区，链接可在聊天工具中正常转发 |
 | 1801–8000 | `#data=<载荷>` | 可用，会在 stderr 提示 |
-| > 8000 | `#file=<路径>` | 载荷写入本机临时文件，页面提示你选择该文件 |
+| > 8000 | `#file=<路径>` | 载荷写入本机暂存文件，页面提示你选择该文件 |
 
-暂存文件位于系统临时目录的 `tooltag/` 下，2 小时后在下次运行 CLI 时清理。
+暂存文件位于 `~/.tooltag/` 下（Windows 为 `%USERPROFILE%\.tooltag\`），便于在网页的文件选择器中找到；2 小时后在下次运行 CLI 时清理。
 载荷是 `lz-string` 压缩的内容本身，与网页端分享链接格式一致；只有传入工具选项时才多包一层 `{"__tt":1,...}` 信封。
 
 ## 测试数据
@@ -418,7 +418,12 @@ tooltag show json test/data/test_json.json
 | `TOOLTAG_LANG` | 帮助语言：`zh` 或 `en`，默认跟随系统 |
 | `TOOLTAG_OFFLINE` | 设为 `1` 时禁用远端工具清单请求，只用本地缓存 / 内置目录 |
 | `TOOLTAG_MANIFEST_URL` | 覆盖远端工具清单地址（默认 `${TOOLTAG_BASE_URL}/tool-manifest.json`） |
-| `TOOLTAG_CACHE_DIR` | 覆盖工具清单本地缓存目录（默认 `~/.cache/tooltag`） |
+| `TOOLTAG_CACHE_DIR` | 覆盖工具清单与版本检查本地缓存目录（默认 `~/.cache/tooltag`） |
+| `TOOLTAG_NO_UPDATE_CHECK` | 设为 `1` 时禁用后台版本检查与升级提醒 |
+
+### 升级提醒
+
+CLI 启动时读取本地缓存（`~/.cache/tooltag/update-check.json`），发现 GitHub Release 有新版本就在 **stderr** 打印提示，stdout 与退出码不受影响；不会自动升级，需要重新执行安装脚本。缓存过期（24 小时）时会在后台子进程中请求 `releases/latest` 刷新，不阻塞当前命令；失败结果缓存 1 小时后再重试。设置 `TOOLTAG_NO_UPDATE_CHECK=1` 或 `TOOLTAG_OFFLINE=1` 可关闭检查与提醒。
 
 ## 开发
 

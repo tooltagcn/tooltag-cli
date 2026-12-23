@@ -51,15 +51,18 @@ export function renderOverview(): string {
     .map((code) => `  ${code}  ${t(`exitCodes.${code}`)}`)
     .join('\n');
 
-  const env = [
+  const envNames = [
     'TOOLTAG_BASE_URL',
     'TOOLTAG_LANG',
     'BROWSER',
     'TOOLTAG_OFFLINE',
     'TOOLTAG_MANIFEST_URL',
     'TOOLTAG_CACHE_DIR',
-  ]
-    .map((name) => `  ${pad(name, 22)}${t(`env.${name}`)}`)
+    'TOOLTAG_NO_UPDATE_CHECK',
+  ];
+  const envWidth = Math.max(...envNames.map((name) => displayWidth(name))) + 2;
+  const env = envNames
+    .map((name) => `  ${pad(name, envWidth)}${t(`env.${name}`)}`)
     .join('\n');
 
   return block([

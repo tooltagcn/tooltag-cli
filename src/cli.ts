@@ -3,6 +3,7 @@ import { helpCommand } from './commands/help';
 import { handlers } from './commands/handlers';
 import { CliError, EXIT } from './lib/errors';
 import { sweepStaging } from './lib/staging';
+import { maybeNotifyUpdate } from './lib/update';
 
 async function dispatch(argv: string[]): Promise<number> {
   const [command, ...rest] = argv;
@@ -35,6 +36,7 @@ async function dispatch(argv: string[]): Promise<number> {
 
 async function main(): Promise<void> {
   sweepStaging();
+  maybeNotifyUpdate(pkg.version);
   try {
     process.exitCode = await dispatch(process.argv.slice(2));
   } catch (err) {

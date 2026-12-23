@@ -39,7 +39,8 @@
     "TOOLTAG_LANG": "Help language: zh or en; defaults to the system locale",
     "TOOLTAG_OFFLINE": "Set to 1 to disable manifest network requests and use cache / bundled catalog only",
     "TOOLTAG_MANIFEST_URL": "Override the remote tool manifest URL (default ${TOOLTAG_BASE_URL}/tool-manifest.json)",
-    "TOOLTAG_CACHE_DIR": "Override the local manifest cache directory (default ~/.cache/tooltag)"
+    "TOOLTAG_CACHE_DIR": "Override the local manifest and update-check cache directory (default ~/.cache/tooltag)",
+    "TOOLTAG_NO_UPDATE_CHECK": "Set to 1 to disable the background release check and the update notice"
   },
   "cmd": {
     "help": {
@@ -131,7 +132,7 @@
         }
       ],
       "notes": [
-        "Nothing leaves the machine: small payloads travel in the URL fragment, larger ones go to a local staging file cleaned up after 2 hours.",
+        "Nothing leaves the machine: small payloads travel in the URL fragment, larger ones go to a local staging file under ~/.tooltag, cleaned up after 2 hours.",
         "Input shape comes from the remote tool manifest (single input / fields / none); multi-field tools such as diff and json-diff take their sources in order, with - for stdin.",
         "The tool manifest is loaded from remote first, falling back to local cache and the bundled catalog; use --refresh to force refresh and --offline to disable networking.",
         "Binary files (xlsx, pdf, images) are rejected with a hint to upload them in the page.",
