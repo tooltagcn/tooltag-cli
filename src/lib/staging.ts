@@ -4,8 +4,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { CliError } from './errors';
 
-/** 暂存载荷目录：放在用户主目录的 ~/.tooltag 下，便于在网页的文件选择器中找到。 */
-export const STAGING_DIR = path.join(os.homedir(), '.tooltag');
+/** 暂存载荷目录：放在用户主目录的 ~/.tooltag-cli 下，便于在网页的文件选择器中找到。 */
+export const STAGING_DIR = path.join(os.homedir(), '.tooltag-cli');
 
 /** 暂存文件保留时间：2 小时，超过则在下次运行 CLI 时清理。 */
 export const STAGING_TTL_MS = 2 * 60 * 60 * 1000;

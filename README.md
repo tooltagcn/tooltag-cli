@@ -380,7 +380,7 @@ $ tooltag tools json --json
 | 1801–8000 | `#data=<载荷>` | 可用，会在 stderr 提示 |
 | > 8000 | `#file=<路径>` | 载荷写入本机暂存文件，页面提示你选择该文件 |
 
-暂存文件位于 `~/.tooltag/` 下（Windows 为 `%USERPROFILE%\.tooltag\`），便于在网页的文件选择器中找到；2 小时后在下次运行 CLI 时清理。
+暂存文件位于 `~/.tooltag-cli/` 下（Windows 为 `%USERPROFILE%\.tooltag-cli\`），便于在网页的文件选择器中找到；2 小时后在下次运行 CLI 时清理。
 载荷是 `lz-string` 压缩的内容本身，与网页端分享链接格式一致；只有传入工具选项时才多包一层 `{"__tt":1,...}` 信封。
 
 ## 测试数据

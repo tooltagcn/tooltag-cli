@@ -132,7 +132,7 @@
         }
       ],
       "notes": [
-        "Nothing leaves the machine: small payloads travel in the URL fragment, larger ones go to a local staging file under ~/.tooltag, cleaned up after 2 hours.",
+        "Nothing leaves the machine: small payloads travel in the URL fragment, larger ones go to a local staging file under ~/.tooltag-cli, cleaned up after 2 hours.",
         "Input shape comes from the remote tool manifest (single input / fields / none); multi-field tools such as diff and json-diff take their sources in order, with - for stdin.",
         "The tool manifest is loaded from remote first, falling back to local cache and the bundled catalog; use --refresh to force refresh and --offline to disable networking.",
         "Binary files (xlsx, pdf, images) are rejected with a hint to upload them in the page.",
